@@ -1922,7 +1922,7 @@ window.addEventListener('load', function(){
   k=Math.min(1,(innerHeight-210)/tot);W=W;
   st.innerHTML='';els=[];S=R.map(function(){return 0});
   R.forEach(function(r,i){var d=document.createElement('div');d.className='xv-l';d.style.zIndex=R.length-i;d.style.width=(W*k)+'px';d.style.left=((sw-W*k)/2-sw*.08)+'px';
-   d.innerHTML='<img src="ombap-web/burger/'+r+'.webp" alt="'+IM[r][1]+'" decoding="async"><span class="xv-t" style="left:'+(W*k+6)+'px">'+IM[r][1]+'</span>';st.appendChild(d);els.push(d)});
+   d.innerHTML='<img src="ombap-web/'+r+'.webp" alt="'+IM[r][1]+'" decoding="async"><span class="xv-t" style="left:'+(W*k+6)+'px">'+IM[r][1]+'</span>';st.appendChild(d);els.push(d)});
   xv.classList.add('on');lay();var t0=performance.now();
   (function f(t){var e=t-t0,done=true;for(var i=0;i<R.length;i++){var p=cl((e-300-i*70)/800);S[i]=1-Math.pow(1-p,3);if(p<1)done=false}lay();if(!done)requestAnimationFrame(f)})(t0)}
  var y0=0,s0=0,dr=false;
