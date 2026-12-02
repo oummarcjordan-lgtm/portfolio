@@ -583,25 +583,25 @@
 
   /* Anti détection auto Safari iPhone (numéros/prix en bleu) */
   a[href^="tel"], a[href^="mailto"], a[x-apple-data-detectors]{color:inherit !important;text-decoration:none !important;font:inherit !important}
-/* ===== VITRINE 3D (léger) ===== */
-.scene{width:150px;height:150px;margin:0 auto 18px;perspective:700px}
-.emblem{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(var(--rx,58deg)) rotateZ(var(--rz,0deg));transition:transform .15s linear}
-.emblem i{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--gold);box-shadow:0 0 14px rgba(224,176,48,.25),inset 0 0 14px rgba(224,176,48,.12);transform:translateZ(calc(var(--n)*9px)) scale(calc(1 - var(--n)*.045))}
-.emblem b{position:absolute;inset:0;display:grid;place-items:center;font:700 72px/1 'Fraunces',serif;color:var(--gold);transform:translateZ(90px) rotateX(-58deg);text-shadow:0 6px 24px rgba(224,176,48,.55)}
-@media (prefers-reduced-motion:reduce){.emblem{transition:none}}
-.hero h1{text-shadow:0 8px 30px rgba(224,176,48,.25)}
+/* ===== VITRINE 3D v2 ===== */
+.hero{position:relative;overflow:hidden;padding-top:170px;isolation:isolate}
+.hero-photo{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;transform:translate3d(calc(var(--px,0)*-12px),calc(var(--py,0)*-8px + var(--sy,0)*.22px),0) scale(1.16);transition:transform .25s ease-out}
+.hero-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(5,4,4,.15) 0%,rgba(5,4,4,.45) 55%,var(--bg) 100%)}
+.hero::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(224,176,48,.28) 50%,transparent 65%);transform:translateX(-120%);animation:sweep 2.8s ease-out .5s 1 forwards}
+@keyframes sweep{to{transform:translateX(120%)}}
+.hero h1{transform:translate3d(calc(var(--px,0)*5px),calc(var(--py,0)*3px),0);text-shadow:0 6px 28px rgba(0,0,0,.8),0 0 40px rgba(224,176,48,.3)}
+@media (prefers-reduced-motion:reduce){.hero::before{display:none}.hero-photo img,.hero h1{transform:scale(1.05);transition:none}}
 .xv-btn{margin:4px 0 2px;background:none;border:1px solid rgba(224,176,48,.55);color:var(--gold);border-radius:20px;padding:5px 12px;font:600 12px 'Work Sans',sans-serif}
-#xv{position:fixed;inset:0;z-index:9999;background:rgba(5,4,4,.96);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+#xv{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 40%,#1a1308,#050404 70%);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px}
 #xv.on{display:flex}
-#xv h3{color:var(--gold);font-size:26px;margin-bottom:4px}
-#xv p{color:var(--cream-dim);font-size:13px;margin:0 0 14px}
-.xv-stack{position:relative;width:260px;height:330px;perspective:800px}
-.xv-l{position:absolute;left:0;right:0;top:50%;height:56px;margin-top:-28px;transform:translateY(var(--y0)) rotateX(52deg);transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--i)*70ms)}
-#xv.go .xv-l{transform:translateY(var(--y1)) rotateX(52deg)}
-.xv-l svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6))}
-.xv-t{position:absolute;left:100%;top:50%;margin-left:8px;transform:translateY(-50%) rotateX(-52deg);font-size:12px;color:var(--cream);white-space:nowrap;opacity:0;transition:opacity .5s ease .7s}
-#xv.go .xv-t{opacity:1}
-.xv-x{margin-top:18px;background:var(--gold);color:#050404;border:0;border-radius:24px;padding:11px 28px;font:700 14px 'Work Sans',sans-serif}
+#xv h3{color:var(--gold);font-size:26px;margin-bottom:2px;text-align:center}
+#xv p{color:var(--cream-dim);font-size:13px;margin:0 0 10px}
+.xv-stack{position:relative;width:min(92vw,360px);touch-action:none}
+.xv-l{position:absolute;left:0;top:0;will-change:transform}
+.xv-l img{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 12px rgba(0,0,0,.6));pointer-events:none}
+.xv-t{position:absolute;top:50%;margin-top:-11px;padding:3px 9px;border:1px solid rgba(224,176,48,.6);border-radius:12px;background:rgba(5,4,4,.8);color:var(--cream);font-size:12px;white-space:nowrap}
+.xv-x{margin-top:12px;background:var(--gold);color:#050404;border:0;border-radius:24px;padding:11px 28px;font:700 14px 'Work Sans',sans-serif}
 </style>
 <script src="verrou.js" data-site="ombap"></script>
 </head>
@@ -612,7 +612,7 @@
 </div>
 
 <div class="hero">
-  <div class="scene" aria-hidden="true"><div class="emblem" id="emb"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><b>O</b></div></div>
+  <div class="hero-photo" aria-hidden="true"><img src="ombap-web/rooftop-hero.webp" alt="" fetchpriority="high"></div>
   <div class="mark">EAT · DRINK · DANCE · REST</div>
   <h1>O'Mba'p <span>Lounge</span></h1>
   <div class="tag">Restaurant · <a href="#hebergement" class="tag-link">Hébergement</a> · Rooftop · Grill · Pizzeria</div>
@@ -1899,28 +1899,39 @@ window.addEventListener('load', function(){
   });
 })();
 </script>
-<div id="xv" role="dialog" aria-modal="true"><h3 id="xvn"></h3><p>Les ingrédients, couche par couche</p><div class="xv-stack" id="xvs"></div><button class="xv-x" id="xvc" type="button">Fermer</button></div>
+<div id="xv" role="dialog" aria-modal="true"><h3 id="xvn"></h3><p>Glisse le doigt pour écarter ou rassembler</p><div class="xv-stack" id="xvs"></div><button class="xv-x" id="xvc" type="button">Fermer</button></div>
 <script>
 (function(){
- var emb=document.getElementById('emb'),sd=navigator.connection&&navigator.connection.saveData;
- if(emb&&!sd){var t=0;function up(){emb.style.setProperty('--rz',(window.scrollY*.25+t)+'deg')}
-  addEventListener('scroll',up,{passive:true});
-  addEventListener('pointermove',function(e){t=(e.clientX/innerWidth-.5)*40;emb.style.setProperty('--rx',(50+e.clientY/innerHeight*16)+'deg');up()},{passive:true});
-  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){var a=0;setInterval(function(){a+=.6;emb.style.setProperty('--rz',(a+window.scrollY*.25+t)+'deg')},60)}}
- // Vue éclatée : version vectorielle (0 image). Pour des photos réelles, remplacer par des PNG transparents.
- var C={pain:['#c98a3b','#a96a22'],salade:['#5f9a3a','#3f7324'],tomate:['#c93b2b','#9a2418'],fromage:['#f0c040','#c9992a'],steak:['#6b3a22','#4a2614'],poulet:['#d9a05b','#b57a35']};
- function svg(k){var c=C[k]||C.pain,top=k==='pain';return '<svg viewBox="0 0 260 56"><ellipse cx="130" cy="34" rx="120" ry="20" fill="'+c[1]+'"/><ellipse cx="130" cy="28" rx="120" ry="20" fill="'+c[0]+'"/>'+(top?'<g fill="#f6e3b4"><ellipse cx="90" cy="20" rx="5" ry="2"/><ellipse cx="130" cy="14" rx="5" ry="2"/><ellipse cx="170" cy="20" rx="5" ry="2"/></g>':'')+'</svg>'}
- function layers(n){var d=/double/i.test(n),ch=/chee?se/i.test(n)||/o'?mba/i.test(n),p=/chicken|poulet|crispy/i.test(n)?['poulet','Poulet']:['steak','Steak'];
-  var L=[['pain','Pain du dessus'],['salade','Salade fraîche']];if(/o'?mba/i.test(n))L.push(['tomate','Tomate']);
-  if(ch)L.push(['fromage','Fromage fondu']);L.push(p);if(d){if(ch)L.push(['fromage','Fromage fondu']);L.push(p)}L.push(['pain','Pain du dessous']);return L}
- var xv=document.getElementById('xv'),st=document.getElementById('xvs');
- function open(n){document.getElementById('xvn').textContent=n;var L=layers(n),h='',m=(L.length-1)/2;
-  L.forEach(function(l,i){h+='<div class="xv-l" style="--i:'+i+';--y0:'+((i-m)*6)+'px;--y1:'+((i-m)*44)+'px">'+svg(l[0])+'<span class="xv-t">'+l[1]+'</span></div>'});
-  st.innerHTML=h;xv.classList.add('on');requestAnimationFrame(function(){requestAnimationFrame(function(){xv.classList.add('go')})})}
- document.getElementById('xvc').onclick=function(){xv.classList.remove('on','go')};
- document.querySelectorAll('#burgers .item').forEach(function(it){var n=it.querySelector('.name');if(!n)return;
-  var b=document.createElement('button');b.type='button';b.className='xv-btn';b.textContent='Voir le plat';
-  b.onclick=function(e){e.stopPropagation();open(n.textContent.trim())};it.appendChild(b)});
+ var hero=document.querySelector('.hero'),tk=0,px=0,py=0;
+ function put(){tk=0;hero.style.setProperty('--px',px);hero.style.setProperty('--py',py);hero.style.setProperty('--sy',Math.min(scrollY,600))}
+ function req(){if(!tk)tk=requestAnimationFrame(put)}
+ if(hero&&!(navigator.connection&&navigator.connection.saveData)){
+  addEventListener('pointermove',function(e){px=(e.clientX/innerWidth-.5)*2;py=(e.clientY/innerHeight-.5)*2;req()},{passive:true});
+  addEventListener('scroll',req,{passive:true})}
+ var IM={'pain-haut':[329,'Pain brioché'],'salade':[280,'Salade fraîche'],'tomate':[283,'Tomate'],'fromage':[291,'Fromage fondu'],'steak':[260,'Steak grillé'],'pain-bas':[253,'Pain du dessous']};
+ function recipe(n){var d=/double/i.test(n),c=/chee?se/i.test(n)||/o'?mba/i.test(n),L=['pain-haut','salade'];
+  if(/o'?mba/i.test(n))L.push('tomate');if(c)L.push('fromage');L.push('steak');if(d){if(c)L.push('fromage');L.push('steak')}L.push('pain-bas');return L}
+ var xv=document.getElementById('xv'),st=document.getElementById('xvs'),els=[],S=[],R=[],k=1,W=0,G=34;
+ function cl(v){return Math.max(0,Math.min(1,v))}
+ function lay(){var y=0,n=R.length;
+  for(var i=0;i<n;i++){var h=IM[R[i]][0]*W/420*k;els[i].style.transform='translateY('+y+'px)';
+   els[i].lastChild.style.opacity=cl((S[i]-.55)/.4);y+=h*.4+S[i]*G*k;if(i==n-1)st.style.height=(y-h*.4+h)+'px'}}
+ function open(name){R=recipe(name);document.getElementById('xvn').textContent=name;
+  var sw=Math.min(innerWidth*.92,360);W=sw*.62;
+  var tot=0;R.forEach(function(r){tot+=IM[r][0]*W/420*.4+G});tot+=IM[R[R.length-1]][0]*W/420*.6;
+  k=Math.min(1,(innerHeight-210)/tot);W=W;
+  st.innerHTML='';els=[];S=R.map(function(){return 0});
+  R.forEach(function(r,i){var d=document.createElement('div');d.className='xv-l';d.style.zIndex=R.length-i;d.style.width=(W*k)+'px';d.style.left=((sw-W*k)/2-sw*.08)+'px';
+   d.innerHTML='<img src="ombap-web/burger/'+r+'.webp" alt="'+IM[r][1]+'" decoding="async"><span class="xv-t" style="left:'+(W*k+6)+'px">'+IM[r][1]+'</span>';st.appendChild(d);els.push(d)});
+  xv.classList.add('on');lay();var t0=performance.now();
+  (function f(t){var e=t-t0,done=true;for(var i=0;i<R.length;i++){var p=cl((e-300-i*70)/800);S[i]=1-Math.pow(1-p,3);if(p<1)done=false}lay();if(!done)requestAnimationFrame(f)})(t0)}
+ var y0=0,s0=0,dr=false;
+ st.addEventListener('pointerdown',function(e){dr=true;y0=e.clientY;s0=S[0];st.setPointerCapture(e.pointerId)});
+ st.addEventListener('pointermove',function(e){if(!dr)return;var s=cl(s0+(e.clientY-y0)/180);for(var i=0;i<S.length;i++)S[i]=s;lay()});
+ st.addEventListener('pointerup',function(){dr=false});
+ document.getElementById('xvc').onclick=function(){xv.classList.remove('on')};
+ document.querySelectorAll('#burgers .item').forEach(function(it){var n=it.querySelector('.name');if(!n)return;var t=n.textContent.trim();if(/chicken|poulet|crispy/i.test(t))return;
+  var b=document.createElement('button');b.type='button';b.className='xv-btn';b.textContent='Voir le plat';b.onclick=function(e){e.stopPropagation();open(t)};it.appendChild(b)});
 })();
 </script>
 </body>
