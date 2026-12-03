@@ -2004,6 +2004,22 @@ MG['pz-saumon']={h:'pizza-saumon',r:0.963,p:[['pate','Pâte',0.955],['sauce-toma
 MG['pz-fruits-de-mer']={h:'pizza-fruits-de-mer',r:0.959,p:[['pate','Pâte',0.955],['sauce-tomate','Sauce tomate',0.96],['calamars','Calamars',0.726],['crevettes','Crevettes',0.726],['moules','Moules',0.795],['poisson','Poissons',0.745]]};
 MG['pz-vogue']={h:'pizza-vogue',r:0.963,p:[['pate','Pâte',0.955],['sauce-tomate','Sauce tomate',0.96],['oignons','Oignons',0.774],['chorizo','Chorizo',0.76],['thon','Thon',0.79],['champignons','Champignons',0.75],['oeuf','Œuf',0.862],['olives-noires','Olives noires',0.8],['fromage-fondu','Fromage',0.971]]};
 
+ var MF={'capitaine-grille':{h:'poisson-capitaine-grille',r:0.708},'capitaine-huile-vierge':{h:'poisson-capitaine-huile-vierge',r:0.694},'capitaine-crevettes':{h:'poisson-capitaine-crevettes',r:0.713},'saumon-grille':{h:'poisson-saumon-grille',r:0.684},'silure':{h:'poisson-silure',r:0.669},'saumon-ciboulette':{h:'poisson-saumon-ciboulette',r:0.706},'bar':{h:'poisson-bar',r:0.614},'sole':{h:'poisson-sole',r:0.527},'calamar-ail':{h:'crustace-calamar-ail',r:0.673},'crevettes-ail':{h:'crustace-crevettes-ail',r:0.658},'crevettes-indienne':{h:'crustace-crevettes-indienne',r:0.75},'gambas-paprika':{h:'crustace-gambas-paprika',r:0.689},'gambas-ail':{h:'crustace-gambas-ail',r:0.697},'langoustes':{h:'crustace-langoustes',r:0.742}};
+var FX=[['frites','Frites de pommes',2500,.76],['sauce-tartare','Sauce tartare',2500,0.874],['frites-plantain','Frites de plantain',2500,.624],['sauce-provencale','Sauce provençale',2000,0.871],['riz','Riz parfumé aux feuilles de laurier',2500,.638],['sauce-basquaise','Sauce basquaise',2000,0.855],['miondo','Miondo',2500,0.85],['sauce-champignon','Sauce crème champignon',2500,.917],['pommes-sautees','Pommes sautées',2500,0.824],['jardiniere','Jardinière de légumes',2500,0.79]];
+
+ function openF(name,price,key){var g=MF[key];MODE='m';LAYF=layC;CUR={n:name,p:price,ex:[]};document.getElementById('xva').disabled=false;upd();
+  xv.querySelector('p').textContent="Touche une garniture ou une sauce pour l'ajouter";document.getElementById('xvn').textContent=name;
+  var sw=Math.min(innerWidth*.92,360),H=Math.min(innerHeight-230,sw*1.6),hw=sw*.46,n=FX.length,nl=Math.ceil(n/2),nr=n-nl,pw0=sw*.26;st.style.height=H+'px';
+  st.innerHTML='<img class="xv-g" src="ombap-web/'+g.h+'.webp" alt="'+name+'" decoding="async" style="position:absolute;z-index:2;width:'+hw+'px;left:'+((sw-hw)/2)+'px;top:'+(H*.5-hw*g.r/2)+'px;filter:drop-shadow(0 14px 14px rgba(0,0,0,.6))">';
+  PT=FX.map(function(f){return [f[0],f[1],f[3]]});els=[];S=PT.map(function(){return 0});CG={cx:sw/2-pw0/2,cy:H*.45};
+  PT.forEach(function(q,i){var f=FX[i],left=i%2===0,col=left?nl:nr,row=Math.floor(i/2),slot=H/col,pw=Math.min(pw0,(slot-52)/q[2]),ph=pw*q[2],d=document.createElement('div');
+   d.className='xv-l';d.style.width=pw+'px';d.style.zIndex=3;q.fx=left?0:sw-pw;q.fy=row*slot+(slot-ph-40)/2;
+   d.innerHTML='<img src="ombap-web/'+f[0]+'.webp" alt="'+f[1]+'" decoding="async"><span class="xv-t" style="top:100%;margin:3px 0 0;white-space:normal;width:max-content;max-width:'+(sw*.4)+'px;line-height:1.2;border-radius:10px;'+(left?'left:0;text-align:left':'right:0;text-align:right')+'">'+f[1]+'<br>+'+f[2].toLocaleString('fr-FR')+' FCFA</span>';
+   d.onclick=function(){d.classList.toggle('sel');CUR.ex=[];els.forEach(function(e,j){if(e.classList.contains('sel'))CUR.ex.push({n:FX[j][1],p:FX[j][2]})});upd()};
+   st.appendChild(d);els.push(d)});
+  xv.classList.add('on');layC();var t0=performance.now();
+  (function f(t){var e=t-t0,dn=true;for(var i=0;i<S.length;i++){var pr=cl((e-300-i*90)/800);S[i]=1-Math.pow(1-pr,3);if(pr<1)dn=false}layC();if(!dn)requestAnimationFrame(f)})(t0)}
+
  function openG(name,price,desc,key){var g=MG[key];MODE='';LAYF=layC;CUR={n:name,p:price,ex:[]};var ba=document.getElementById('xva');ba.disabled=false;ba.textContent='Ajouter · '+price.toLocaleString('fr-FR')+' FCFA';
   xv.querySelector('p').textContent=desc||DEF;document.getElementById('xvn').textContent=name;
   var sw=Math.min(innerWidth*.92,360),H=Math.min(innerHeight-250,sw*1.45),hw=sw*.5,n=g.p.length,nl=Math.ceil(n/2),nr=n-nl,pw0=sw*.27;st.style.height=H+'px';
@@ -2039,6 +2055,10 @@ MG['pz-vogue']={h:'pizza-vogue',r:0.963,p:[['pate','Pâte',0.955],['sauce-tomate
  document.querySelectorAll('#pizzas .item').forEach(function(it){var n=it.querySelector('.name');if(!n)return;var t=n.textContent.trim(),M=[[/margherita/i,'margherita'],[/g[ée]tarienne/i,'vegetarienne'],[/regina/i,'regina'],[/italienne/i,'italienne'],[/orientale/i,'orientale'],[/quatre/i,'quatre-fromages'],[/calzone/i,'calzone'],[/alfredo/i,'alfredo'],[/o'?mba/i,'omba'],[/saumon/i,'saumon'],[/fruits de mer/i,'fruits-de-mer'],[/vogue/i,'vogue']],key='';M.forEach(function(m){if(!key&&m[0].test(t))key=m[1]});if(!key)return;
   var pr=it.querySelector('.price'),pv=pr?parseInt(pr.textContent.replace(/\D/g,''),10):0;if(!pv)return;var ds=it.querySelector('.desc'),b=document.createElement('button');b.type='button';b.className='xv-btn';b.textContent='Voir la pizza';
   b.onclick=function(e){e.stopPropagation();openG(t,pv,ds?ds.textContent.trim():'','pz-'+key)};it.appendChild(b)});
+
+ document.querySelectorAll('#poissons .item').forEach(function(it){var n=it.querySelector('.name');if(!n)return;var t=n.textContent.trim(),M=[[/capitaine aux crevettes/i,'capitaine-crevettes'],[/huile vierge/i,'capitaine-huile-vierge'],[/capitaine/i,'capitaine-grille'],[/silure/i,'silure'],[/saumon.*ciboulette/i,'saumon-ciboulette'],[/saumon/i,'saumon-grille'],[/\bbar\b/i,'bar'],[/sole/i,'sole'],[/calamar/i,'calamar-ail'],[/indienne/i,'crevettes-indienne'],[/crevettes/i,'crevettes-ail'],[/gambas.*paprika/i,'gambas-paprika'],[/gambas/i,'gambas-ail'],[/langouste/i,'langoustes']],key='';M.forEach(function(m){if(!key&&m[0].test(t))key=m[1]});if(!key)return;
+  var pr=it.querySelector('.price'),pv=pr?parseInt(pr.textContent.replace(/\D/g,''),10):0;if(!pv)return;var b=document.createElement('button');b.type='button';b.className='xv-btn';b.textContent='Voir le plat';
+  b.onclick=function(e){e.stopPropagation();openF(t,pv,key)};it.appendChild(b)});
 })();
 </script>
 </body>
