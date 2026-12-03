@@ -1937,22 +1937,22 @@ window.addEventListener('load', function(){
   els=[];S=PT.map(function(){return 0});CG={cx:sw/2-pw/2,cy:H*.4};
   PT.forEach(function(q){var ph=pw*q[2]/420,d=document.createElement('div');d.className='xv-l';d.style.width=pw+'px';d.style.zIndex=3;
    q.fx=q[3]<0?0:sw-pw;q.fy=q[4]?H-ph-26:(q[3]<0?0:H*.05);
-   d.innerHTML='<img src="ombap-web/'+q[0]+'.webp" alt="'+q[1]+'" decoding="async"><span class="xv-t" style="left:50%;top:100%;margin:3px 0 0;transform:translateX(-50%)">'+q[1]+'</span>';st.appendChild(d);els.push(d)});
+   d.innerHTML='<img src="ombap-web/'+q[0]+'.webp" alt="'+q[1]+'" decoding="async"><span class="xv-t" style="top:100%;margin:3px 0 0;white-space:normal;width:max-content;max-width:'+(sw*.46)+'px;line-height:1.25;border-radius:10px;'+(q[3]<0?'left:0;text-align:left':'right:0;text-align:right')+'">'+q[1]+'</span>';st.appendChild(d);els.push(d)});
   xv.classList.add('on');layC();var t0=performance.now();
   (function f(t){var e=t-t0,dn=true;for(var i=0;i<S.length;i++){var pr=cl((e-300-i*90)/800);S[i]=1-Math.pow(1-pr,3);if(pr<1)dn=false}layC();if(!dn)requestAnimationFrame(f)})(t0)}
 
- var HE={'poulet-braise':1.033,'brochettes-boeuf':.835,'steak-grille':.733,'entrecote':.77,'cotes-porc':.778,'cotes-agneau':.974},
- EXT={'frites':['Frites de pommes',2500,319],'frites-plantain':['Frites de plantain',2500,262],'sauce-poivre':['Sauce au poivre',2500,385],'sauce-champignon':['Sauce crème champignon',2500,385]};
+ var HE={'poulet-braise':1.033,'brochettes-boeuf':.835,'steak-grille':.733,'entrecote':.77,'cotes-porc':.778,'cotes-agneau':.974,'poulet-entier':.92,'poulet-quart':.952},
+ EXT={'frites':['Frites de pommes',2500,319],'frites-plantain':['Frites de plantain',2500,262],'riz':['Riz parfumé aux feuilles de laurier',2500,268],'sauce-poivre':['Sauce au poivre',2500,385],'sauce-champignon':['Sauce crème champignon',2500,385]};
  function upd(){var t=CUR.p;(CUR.ex||[]).forEach(function(x){t+=x.p});document.getElementById('xva').textContent='Ajouter · '+t.toLocaleString('fr-FR')+' FCFA'}
  function openM(name,price,hero,incl){MODE='m';LAYF=layC;CUR={n:name,p:price,ex:[]};document.getElementById('xva').disabled=false;upd();
   xv.querySelector('p').textContent="Touche une garniture ou une sauce pour l'ajouter";document.getElementById('xvn').textContent=name;
-  var keys=Object.keys(EXT).filter(function(k){return k!==incl}),sw=Math.min(innerWidth*.92,360),H=Math.min(innerHeight-250,sw*1.2),hw=sw*.62,hh=hw*HE[hero],pw=sw*.3;
+  var keys=Object.keys(EXT).filter(function(k){return k!==incl}),sw=Math.min(innerWidth*.92,360),H=Math.min(innerHeight-250,sw*1.2),n5=keys.length>=5,hw=sw*(n5?.54:.62),hh=hw*HE[hero],pw=sw*(n5?.27:.3);
   PT=keys.map(function(k){return [k,EXT[k][0],EXT[k][2]]});st.style.height=H+'px';
-  st.innerHTML='<img class="xv-g" src="ombap-web/'+hero+'.webp" alt="'+name+'" decoding="async" style="position:absolute;z-index:2;width:'+hw+'px;left:'+((sw-hw)/2)+'px;top:'+(H*.5-hh/2)+'px;filter:drop-shadow(0 16px 14px rgba(0,0,0,.6))">';
+  st.innerHTML='<img class="xv-g" src="ombap-web/'+hero+'.webp" alt="'+name+'" decoding="async" style="position:absolute;z-index:2;width:'+hw+'px;left:'+((sw-hw)/2)+'px;top:'+(H*.5-hh/2+6)+'px;filter:drop-shadow(0 16px 14px rgba(0,0,0,.6))">';
   els=[];S=PT.map(function(){return 0});CG={cx:sw/2-pw/2,cy:H*.45};
   PT.forEach(function(q,i){var k=keys[i],ph=pw*q[2]/420,d=document.createElement('div');d.className='xv-l';d.style.width=pw+'px';d.style.zIndex=3;
-   q.fx=(i%2)?sw-pw:0;q.fy=i<2?H*.02:H-ph-26;
-   d.innerHTML='<img src="ombap-web/'+k+'.webp" alt="'+EXT[k][0]+'" decoding="async"><span class="xv-t" style="left:50%;top:100%;margin:3px 0 0;transform:translateX(-50%)">'+EXT[k][0]+' · +'+EXT[k][1].toLocaleString('fr-FR')+'</span>';
+   var top=n5?i<3:i<2;q.fx=n5?(i==1?(sw-pw)/2:((i==0||i==3)?0:sw-pw)):((i%2)?sw-pw:0);q.fy=top?H*.02:H-ph-46;var al=(n5&&i==1)?'left:50%;transform:translateX(-50%);text-align:center':(q.fx==0?'left:0;text-align:left':'right:0;text-align:right');
+   d.innerHTML='<img src="ombap-web/'+k+'.webp" alt="'+EXT[k][0]+'" decoding="async"><span class="xv-t" style="top:100%;margin:3px 0 0;white-space:normal;width:max-content;max-width:'+(sw*.46)+'px;line-height:1.25;border-radius:10px;'+al+'">'+EXT[k][0]+'<br>+'+EXT[k][1].toLocaleString('fr-FR')+' FCFA</span>';
    d.onclick=function(){d.classList.toggle('sel');CUR.ex=[];els.forEach(function(e,j){if(e.classList.contains('sel'))CUR.ex.push({n:EXT[keys[j]][0],p:EXT[keys[j]][1]})});upd()};
    st.appendChild(d);els.push(d)});
   xv.classList.add('on');layC();var t0=performance.now();
@@ -1968,7 +1968,7 @@ window.addEventListener('load', function(){
  document.querySelectorAll('#cocktails .item').forEach(function(it){var n=it.querySelector('.name');if(!n)return;var t=n.textContent.trim();if(!/mojito/i.test(t))return;
   var pr=it.querySelector('.price'),pv=pr?parseInt(pr.textContent.replace(/\D/g,''),10):0;if(!pv)return;var ds=it.querySelector('.desc'),b=document.createElement('button');b.type='button';b.className='xv-btn';b.textContent='Voir le cocktail';
   b.onclick=function(e){e.stopPropagation();openC(t,pv,ds?ds.textContent.trim():'')};it.appendChild(b)});
- var MT=[[/^poulet braisé/i,'poulet-braise'],[/brochettes de b/i,'brochettes-boeuf'],[/c[ôo]tes de porc/i,'cotes-porc'],[/c[ôo]tes d.agneau/i,'cotes-agneau'],[/entrec[ôo]te/i,'entrecote'],[/^steak|tournedos/i,'steak-grille']];
+ var MT=[[/^poulet braisé.*demi/i,'poulet-braise'],[/^poulet braisé.*quart/i,'poulet-quart'],[/^poulet braisé.*entier/i,'poulet-entier'],[/brochettes de b/i,'brochettes-boeuf'],[/c[ôo]tes de porc/i,'cotes-porc'],[/c[ôo]tes d.agneau/i,'cotes-agneau'],[/entrec[ôo]te/i,'entrecote'],[/^steak|tournedos/i,'steak-grille']];
  document.querySelectorAll('#viandes .item,#volailles .item,#brochettes .item').forEach(function(it){var n=it.querySelector('.name');if(!n)return;var t=n.textContent.trim(),h=null;
   MT.forEach(function(m){if(!h&&m[0].test(t))h=m[1]});if(!h)return;
   var pr=it.querySelector('.price'),pv=pr?parseInt(pr.textContent.replace(/\D/g,''),10):0;if(!pv)return;
