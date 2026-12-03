@@ -602,6 +602,28 @@
 .xv-l img{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 12px rgba(0,0,0,.6));pointer-events:none}
 .xv-t{position:absolute;top:50%;margin-top:-11px;padding:3px 9px;border:1px solid rgba(224,176,48,.6);border-radius:12px;background:rgba(5,4,4,.8);color:var(--cream);font-size:12px;white-space:nowrap}
 .xv-row{display:flex;gap:10px;margin-top:12px;align-items:center}.xv-a{background:var(--gold);color:#050404;border:0;border-radius:24px;padding:12px 20px;font:700 14px 'Work Sans',sans-serif}.xv-x{background:none;color:var(--cream);border:1px solid rgba(244,237,225,.3);border-radius:24px;padding:11px 20px;font:600 14px 'Work Sans',sans-serif}.xv-a:disabled{opacity:.7}.xv-l{cursor:pointer}.xv-l.sel img{filter:drop-shadow(0 0 10px rgba(224,176,48,.9)) drop-shadow(0 10px 10px rgba(0,0,0,.6))}.xv-l.sel .xv-t{background:var(--gold);color:#050404;border-color:var(--gold);font-weight:600}
+
+/* ===== NOËL (1er déc. → 5 janv.) ===== */
+.hero.noel{padding-bottom:135px;background:radial-gradient(ellipse at 50% 30%,#2a1d06 0%,#0a0805 60%,#050404 100%)}
+.hero.noel .hero-photo{display:none}
+.hero.noel h1{color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;background:linear-gradient(100deg,#8a5d0e 0%,#e0b030 25%,#fff1b8 45%,#e0b030 60%,#8a5d0e 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;animation:shim 5s linear infinite;filter:drop-shadow(0 1px 0 #a67c1a) drop-shadow(0 2px 0 #8f6812) drop-shadow(0 3px 0 #74530e) drop-shadow(0 10px 12px rgba(0,0,0,.7))}
+.hero.noel h1 span{color:transparent;-webkit-text-fill-color:transparent}
+@keyframes shim{to{background-position:-220% 0}}
+.dc{position:absolute;z-index:-1;pointer-events:none;display:none;filter:drop-shadow(0 10px 12px rgba(0,0,0,.6))}
+.hero.noel .dc{display:block}
+.d1{width:48%;left:-10%;top:2%;transform:translate3d(calc(var(--px,0)*-14px),calc(var(--py,0)*-9px),0) rotate(-8deg)}
+.d2{width:30%;right:-2%;bottom:-3%;transform:translate3d(calc(var(--px,0)*18px),calc(var(--py,0)*12px),0) rotate(6deg)}
+.d3{width:20%;left:50%;margin-left:-10%;top:0;animation:flt 4s ease-in-out infinite}
+@keyframes flt{50%{margin-top:7px}}
+.lights,.snow{position:absolute;left:0;right:0;top:0;pointer-events:none;z-index:0;display:none}
+.hero.noel .lights,.hero.noel .snow{display:block}
+.lights{height:30px}
+.lights i{position:absolute;width:7px;height:9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;box-shadow:0 0 8px 2px rgba(255,217,122,.8);animation:tw 2.2s ease-in-out infinite}
+@keyframes tw{50%{opacity:.3}}
+.snow{bottom:0;overflow:hidden}
+.sn{position:absolute;top:-6px;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(18px,520px,0)}}
+@media (prefers-reduced-motion:reduce){.hero.noel h1,.d3,.lights i,.sn{animation:none}}
 </style>
 <script src="verrou.js" data-site="ombap"></script>
 </head>
@@ -613,6 +635,7 @@
 
 <div class="hero">
   <div class="hero-photo" aria-hidden="true"><img src="ombap-web/rooftop-hero.webp" alt="" fetchpriority="high"></div>
+  <img class="dc d1" data-src="ombap-web/noel-branche.webp" alt=""><img class="dc d2" data-src="ombap-web/noel-boules.webp" alt=""><img class="dc d3" data-src="ombap-web/noel-etoile.webp" alt="">
   <div class="mark">EAT · DRINK · DANCE · REST</div>
   <h1>O'Mba'p <span>Lounge</span></h1>
   <div class="tag">Restaurant · <a href="#hebergement" class="tag-link">Hébergement</a> · Rooftop · Grill · Pizzeria</div>
@@ -1908,7 +1931,16 @@ window.addEventListener('load', function(){
  if(hero&&!(navigator.connection&&navigator.connection.saveData)){
   addEventListener('pointermove',function(e){px=(e.clientX/innerWidth-.5)*2;py=(e.clientY/innerHeight-.5)*2;req()},{passive:true});
   addEventListener('scroll',req,{passive:true})}
- var IM={'pain-haut':[329,'Pain brioché'],'salade':[280,'Salade fraîche'],'tomate':[283,'Tomate'],'fromage':[291,'Fromage fondu'],'steak':[260,'Steak grillé'],'pain-bas':[253,'Pain du dessous']};
+
+ (function(){var d=new Date(),k=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();if(!hero||k<20261201||k>20270105)return;
+  hero.classList.add('noel');var m=hero.querySelector('.mark');if(m)m.textContent='✦ Joyeuses fêtes ✦';
+  hero.querySelectorAll('.dc').forEach(function(i){i.onerror=function(){i.remove()};i.src=i.getAttribute('data-src')});
+  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData),h='',L=document.createElement('div');L.className='lights';
+  for(var i=0;i<13;i++){h+='<i style="left:'+(i/12*96+2)+'%;top:'+(6+9*Math.sin(i/12*Math.PI*3))+'px;animation-delay:'+(i%5*.4)+'s;background:'+(i%3?'#ffd97a':'#fff')+'"></i>'}
+  L.innerHTML=h;hero.appendChild(L);
+  if(!calm){var s='',S=document.createElement('div');for(var j=0;j<20;j++){var z=2+Math.random()*3;s+='<b class="sn" style="left:'+(Math.random()*100)+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(7+Math.random()*7)+'s;animation-delay:-'+(Math.random()*10)+'s"></b>'}S.className='snow';S.innerHTML=s;hero.appendChild(S)}
+ })();
+ var IM={'pain-haut':[328,'Pain brioché'],'salade':[281,'Salade fraîche'],'tomate':[284,'Tomate'],'fromage':[291,'Fromage fondu'],'steak':[255,'Steak grillé'],'pain-bas':[247,'Pain du dessous']};
  function recipe(n){var d=/double/i.test(n),c=/chee?se/i.test(n)||/o'?mba/i.test(n),L=['pain-haut','salade'];
   if(/o'?mba/i.test(n))L.push('tomate');if(c)L.push('fromage');L.push('steak');if(d){if(c)L.push('fromage');L.push('steak')}L.push('pain-bas');return L}
  var xv=document.getElementById('xv'),st=document.getElementById('xvs'),els=[],S=[],R=[],k=1,W=0,G=34;
