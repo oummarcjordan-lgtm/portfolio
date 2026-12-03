@@ -1989,6 +1989,18 @@ window.addEventListener('load', function(){
    st.appendChild(d);els.push(d)});
   xv.classList.add('on');layC();var t0=performance.now();
   (function f(t){var e=t-t0,dn=true;for(var i=0;i<S.length;i++){var pr=cl((e-300-i*90)/800);S[i]=1-Math.pow(1-pr,3);if(pr<1)dn=false}layC();if(!dn)requestAnimationFrame(f)})(t0)}
+ var MG={'petit':{h:'mix-petit',r:0.792,p:[['poulet-quart','¼ poulet',.952],['brochettes-boeuf','Brochette au choix',.835],['saucisse','Saucisse au choix',0.538],['petit-bar','Petit bar',0.455]]},'terre':{h:'mix-terre-mer',r:0.825,p:[['poulet-quart','¼ poulet',.952],['brochettes-boeuf','Brochette au choix',.835],['brochette-capitaine','Brochette de capitaine',0.583],['saucisse','Saucisse au choix',0.538],['gambas','½ gambas',0.624],['petit-bar','Petit bar',0.455]]},'grand':{h:'mix-grand',r:0.853,p:[['poulet-braise','½ poulet',1.033],['saucisse','Saucisses au choix',0.538],['brochettes-boeuf','Brochettes au choix',.835],['brochette-capitaine','Brochette de capitaine',0.583],['gambas','1 gambas',0.624],['petit-bar','Petit bar',0.455]]},'plateau':{h:'plateau-mer',r:0.948,p:[['brochette-capitaine','Capitaine',0.583],['calamars','Calamars',0.726],['crevettes','Crevettes',0.726],['gambas','Gambas',0.624],['langouste','Langoustes',0.788],['crabe','Crabes',0.657],['petit-bar','Petit bar',0.455]]}};
+
+ function openG(name,price,desc,key){var g=MG[key];MODE='';LAYF=layC;CUR={n:name,p:price,ex:[]};var ba=document.getElementById('xva');ba.disabled=false;ba.textContent='Ajouter · '+price.toLocaleString('fr-FR')+' FCFA';
+  xv.querySelector('p').textContent=desc||DEF;document.getElementById('xvn').textContent=name;
+  var sw=Math.min(innerWidth*.92,360),H=Math.min(innerHeight-250,sw*1.45),hw=sw*.5,n=g.p.length,nl=Math.ceil(n/2),nr=n-nl,pw0=sw*.27;st.style.height=H+'px';
+  st.innerHTML='<img class="xv-g" src="ombap-web/'+g.h+'.webp" alt="'+name+'" decoding="async" style="position:absolute;z-index:2;width:'+hw+'px;left:'+((sw-hw)/2)+'px;top:'+(H*.5-hw*g.r/2)+'px;filter:drop-shadow(0 14px 14px rgba(0,0,0,.6))">';
+  PT=g.p;els=[];S=PT.map(function(){return 0});CG={cx:sw/2-pw0/2,cy:H*.45};
+  g.p.forEach(function(q,i){var left=i%2===0,col=left?nl:nr,row=Math.floor(i/2),slot=H/col,pw=Math.min(pw0,(slot-34)/q[2]),ph=pw*q[2],d=document.createElement('div');
+   d.className='xv-l';d.style.width=pw+'px';d.style.zIndex=3;q.fx=left?0:sw-pw;q.fy=row*slot+(slot-ph-30)/2;
+   d.innerHTML='<img src="ombap-web/'+q[0]+'.webp" alt="'+q[1]+'" decoding="async"><span class="xv-t" style="top:100%;margin:3px 0 0;white-space:normal;width:max-content;max-width:'+(sw*.4)+'px;line-height:1.25;border-radius:10px;'+(left?'left:0;text-align:left':'right:0;text-align:right')+'">'+q[1]+'</span>';st.appendChild(d);els.push(d)});
+  xv.classList.add('on');layC();var t0=performance.now();
+  (function f(t){var e=t-t0,dn=true;for(var i=0;i<S.length;i++){var pr=cl((e-300-i*90)/800);S[i]=1-Math.pow(1-pr,3);if(pr<1)dn=false}layC();if(!dn)requestAnimationFrame(f)})(t0)}
  var y0=0,s0=0,dr=false;
  st.addEventListener('pointerdown',function(e){if(MODE==='m')return;dr=true;y0=e.clientY;s0=S[0];st.setPointerCapture(e.pointerId)});
  st.addEventListener('pointermove',function(e){if(!dr)return;var s=cl(s0+(e.clientY-y0)/180);for(var i=0;i<S.length;i++)S[i]=s;LAYF()});
@@ -2006,6 +2018,10 @@ window.addEventListener('load', function(){
   var pr=it.querySelector('.price'),pv=pr?parseInt(pr.textContent.replace(/\D/g,''),10):0;if(!pv)return;
   var inc=/poivre/i.test(t)?'sauce-poivre':(/champignon/i.test(t)?'sauce-champignon':''),b=document.createElement('button');b.type='button';b.className='xv-btn';b.textContent='Voir le plat';
   b.onclick=function(e){e.stopPropagation();openM(t,pv,h,inc)};it.appendChild(b)});
+
+ document.querySelectorAll('#mix-grills .item').forEach(function(it){var n=it.querySelector('.name');if(!n)return;var t=n.textContent.trim(),key=/petit mix/i.test(t)?'petit':/terre-mer/i.test(t)?'terre':/grand mix/i.test(t)?'grand':/plateau/i.test(t)?'plateau':'';if(!key)return;
+  var pr=it.querySelector('.price'),pv=pr?parseInt(pr.textContent.replace(/\D/g,''),10):0;if(!pv)return;var ds=it.querySelector('.desc'),b=document.createElement('button');b.type='button';b.className='xv-btn';b.textContent='Voir le plat';
+  b.onclick=function(e){e.stopPropagation();openG(t,pv,ds?ds.textContent.trim():'',key)};it.appendChild(b)});
 })();
 </script>
 </body>
