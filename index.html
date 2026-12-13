@@ -1666,6 +1666,24 @@
     window.location.href = 'tel:' + encodeURIComponent(telCode);
   }
 
+  // ---------- Paiement en ligne : mettre true pour le réactiver ----------
+  const PAIEMENT_ACTIF = false;
+  if(!PAIEMENT_ACTIF){
+    document.querySelectorAll('#cart-drawer .pay-note, #cart-drawer .pay-warning').forEach(el => el.style.display = 'none');
+    // capture : intercepte le clic avant tout envoi de commande ou code USSD
+    document.getElementById('cart-drawer').addEventListener('click', async (e) => {
+      if(!e.target.closest('.cart-action')) return;
+      e.stopPropagation();
+      const annuler = document.getElementById('modal-cancel');
+      const ok = document.getElementById('modal-confirm');
+      annuler.style.display = 'none';
+      ok.textContent = 'J\'ai compris';
+      await showModal('Paiement momentanément indisponible', 'Le paiement depuis le menu en ligne n\'est pas disponible pour le moment. Présentez votre sélection à un serveur : il prendra votre commande et votre règlement. Merci et bonne dégustation !', '', true);
+      annuler.style.display = '';
+      ok.textContent = 'Valider';
+    }, true);
+  }
+
   document.getElementById('pay-om-btn').addEventListener('click', () => {
     payAndInvoice('om');
   });
