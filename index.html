@@ -624,6 +624,19 @@
 .sn{position:absolute;top:-6px;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite}
 @keyframes fall{to{transform:translate3d(18px,520px,0)}}
 @media (prefers-reduced-motion:reduce){.hero.noel h1,.d3,.lights i,.sn{animation:none}}
+
+  /* Message de saison (Noël, Nouvel An) */
+  .greet-ov{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(5,4,4,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:greetIn .5s ease both}
+  .greet-box{position:relative;max-width:380px;width:100%;text-align:center;padding:38px 26px 28px;border-radius:18px;border:1px solid rgba(224,176,48,.45);background:radial-gradient(ellipse at 50% 0%,#2a1d06 0%,#110d07 62%,#080605 100%);box-shadow:0 18px 60px rgba(0,0,0,.6)}
+  .greet-box::before{content:"";position:absolute;inset:7px;border-radius:13px;border:1px solid rgba(224,176,48,.18);pointer-events:none}
+  .greet-sig{font:600 11px 'Work Sans',sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);opacity:.9}
+  .greet-title{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:38px;line-height:1.1;margin:16px 0 4px;background:linear-gradient(100deg,#8a5d0e 0%,#e0b030 28%,#fff1b8 48%,#e0b030 66%,#8a5d0e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  .greet-star{color:var(--gold);letter-spacing:.5em;font-size:13px;margin:8px 0 14px}
+  .greet-txt{color:var(--cream);font-size:15px;line-height:1.65;margin:0 0 6px}
+  .greet-sub{color:var(--cream-dim);font-size:13px;margin:0 0 22px}
+  .greet-btn{background:var(--gold);color:#120d04;border:none;border-radius:999px;padding:12px 30px;font:600 14px 'Work Sans',sans-serif;letter-spacing:.04em;cursor:pointer}
+  @keyframes greetIn{from{opacity:0}to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){.greet-ov{animation:none}}
 </style>
 <script src="verrou.js" data-site="ombap"></script>
 </head>
@@ -1666,23 +1679,29 @@
     window.location.href = 'tel:' + encodeURIComponent(telCode);
   }
 
-  // ---------- Paiement en ligne : mettre true pour le réactiver ----------
-  const PAIEMENT_ACTIF = false;
-  if(!PAIEMENT_ACTIF){
-    document.querySelectorAll('#cart-drawer .pay-note, #cart-drawer .pay-warning').forEach(el => el.style.display = 'none');
-    // capture : intercepte le clic avant tout envoi de commande ou code USSD
-    document.getElementById('cart-drawer').addEventListener('click', async (e) => {
-      if(!e.target.closest('.cart-action')) return;
-      e.stopPropagation();
-      const annuler = document.getElementById('modal-cancel');
-      const ok = document.getElementById('modal-confirm');
-      annuler.style.display = 'none';
-      ok.textContent = 'J\'ai compris';
-      await showModal('Paiement momentanément indisponible', 'Le paiement depuis le menu en ligne n\'est pas disponible pour le moment. Présentez votre sélection à un serveur : il prendra votre commande et votre règlement. Merci et bonne dégustation !', '', true);
-      annuler.style.display = '';
-      ok.textContent = 'Valider';
-    }, true);
-  }
+  // ---------- Paiement en ligne : piloté à distance depuis le dashboard développeur ----------
+  // Document Firestore system/site_status, champ paiement_ombap (true = activé) ; absent ou erreur = désactivé
+  let paiementActif = false;
+  const notesPaiement = () => document.querySelectorAll('#cart-drawer .pay-note, #cart-drawer .pay-warning');
+  notesPaiement().forEach(el => el.style.display = 'none');
+  try{
+    db.collection('system').doc('site_status').onSnapshot(snap => {
+      paiementActif = !!(snap.exists && snap.data().paiement_ombap === true);
+      notesPaiement().forEach(el => el.style.display = paiementActif ? '' : 'none');
+    }, () => { paiementActif = false; });
+  }catch(e){ paiementActif = false; }
+  // capture : intercepte le clic avant tout envoi de commande ou code USSD tant que le paiement est désactivé
+  document.getElementById('cart-drawer').addEventListener('click', async (e) => {
+    if(paiementActif || !e.target.closest('.cart-action')) return;
+    e.stopPropagation();
+    const annuler = document.getElementById('modal-cancel');
+    const ok = document.getElementById('modal-confirm');
+    annuler.style.display = 'none';
+    ok.textContent = 'J\'ai compris';
+    await showModal('Paiement momentanément indisponible', 'Le paiement depuis le menu en ligne n\'est pas disponible pour le moment. Présentez votre sélection à un serveur : il prendra votre commande et votre règlement. Merci et bonne dégustation !', '', true);
+    annuler.style.display = '';
+    ok.textContent = 'Valider';
+  }, true);
 
   document.getElementById('pay-om-btn').addEventListener('click', () => {
     payAndInvoice('om');
@@ -2077,6 +2096,58 @@ var FX=[['frites','Frites de pommes',2500,.76],['sauce-tartare','Sauce tartare',
  document.querySelectorAll('#poissons .item').forEach(function(it){var n=it.querySelector('.name');if(!n)return;var t=n.textContent.trim(),M=[[/capitaine aux crevettes/i,'capitaine-crevettes'],[/huile vierge/i,'capitaine-huile-vierge'],[/capitaine/i,'capitaine-grille'],[/silure/i,'silure'],[/saumon.*ciboulette/i,'saumon-ciboulette'],[/saumon/i,'saumon-grille'],[/\bbar\b/i,'bar'],[/sole/i,'sole'],[/calamar/i,'calamar-ail'],[/indienne/i,'crevettes-indienne'],[/crevettes/i,'crevettes-ail'],[/gambas.*paprika/i,'gambas-paprika'],[/gambas/i,'gambas-ail'],[/langouste/i,'langoustes']],key='';M.forEach(function(m){if(!key&&m[0].test(t))key=m[1]});if(!key)return;
   var pr=it.querySelector('.price'),pv=pr?parseInt(pr.textContent.replace(/\D/g,''),10):0;if(!pv)return;var b=document.createElement('button');b.type='button';b.className='xv-btn';b.textContent='Voir le plat';
   b.onclick=function(e){e.stopPropagation();openF(t,pv,key)};it.appendChild(b)});
+})();
+</script>
+<script>
+/* Message de saison : s'affiche seulement le jour indiqué (heure du Cameroun), puis disparaît à minuit */
+(function(){
+  var SEASONS=[
+    {id:'noel', from:'2026-12-25', to:'2026-12-25', mark:'\u2726 Joyeux No\u00ebl \u2726',
+     title:'Joyeux No\u00ebl',
+     text:'Toute l\u2019\u00e9quipe d\u2019O\u2019Mba\u2019p Lounge vous souhaite un No\u00ebl rempli de joie, de chaleur et de bons moments \u00e0 table. Merci de votre confiance.',
+     sub:'Joyeuses f\u00eates \u00e0 vous et \u00e0 vos proches.'},
+    {id:'an2027', from:'2027-01-01', to:'2027-01-01', mark:'\u2726 Bonne ann\u00e9e 2027 \u2726',
+     title:'Bonne ann\u00e9e 2027',
+     text:'Que cette nouvelle ann\u00e9e vous apporte sant\u00e9, bonheur et r\u00e9ussite. Toute l\u2019\u00e9quipe d\u2019O\u2019Mba\u2019p Lounge vous remercie de votre fid\u00e9lit\u00e9 et vous attend pour f\u00eater \u00e7a.',
+     sub:'Nous vous souhaitons une ann\u00e9e pleine de belles tablées.'}
+  ];
+  function today(){
+    try{ return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Douala',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); }
+    catch(e){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+  }
+  function current(){ var t=today(); for(var i=0;i<SEASONS.length;i++){ if(t>=SEASONS[i].from && t<=SEASONS[i].to) return SEASONS[i]; } return null; }
+  var shown=null;
+  function close(){ var o=document.getElementById('greet-ov'); if(o){ o.remove(); document.body.style.overflow=''; } }
+  function seen(id){ try{ return localStorage.getItem('omj_greet_'+id)==='1'; }catch(e){ return false; } }
+  function mark(id){ try{ localStorage.setItem('omj_greet_'+id,'1'); }catch(e){} }
+  function open(sn){
+    if(document.getElementById('greet-ov')) return;
+    var o=document.createElement('div'); o.id='greet-ov'; o.className='greet-ov'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-label',sn.title);
+    o.innerHTML='<div class="greet-box"><div class="greet-sig">O\u2019Mba\u2019p Lounge</div><div class="greet-title"></div><div class="greet-star">\u2726 \u2726 \u2726</div><p class="greet-txt"></p><p class="greet-sub"></p><button type="button" class="greet-btn">Voir le menu</button></div>';
+    o.querySelector('.greet-title').textContent=sn.title; o.querySelector('.greet-txt').textContent=sn.text; o.querySelector('.greet-sub').textContent=sn.sub;
+    function done(){ mark(sn.id); close(); }
+    o.querySelector('.greet-btn').addEventListener('click',done);
+    o.addEventListener('click',function(e){ if(e.target===o) done(); });
+    document.addEventListener('keydown',function k(e){ if(e.key==='Escape'){ document.removeEventListener('keydown',k); if(document.getElementById('greet-ov')) done(); } });
+    document.body.appendChild(o); document.body.style.overflow='hidden'; o.querySelector('.greet-btn').focus();
+  }
+  function apply(){
+    var sn=current(), id=sn?sn.id:null;
+    if(id===shown) return;
+    shown=id;
+    var m=document.querySelector('.hero .mark');
+    if(sn){
+      if(m) m.textContent=sn.mark;
+      if(!seen(sn.id)) open(sn);
+    } else {
+      close();   // minuit passé : le message du jour disparaît
+      // le bandeau « Joyeuses fêtes » du thème de décembre reprend sa place
+      var h=document.querySelector('.hero');
+      if(m && h && h.classList.contains('noel')) m.textContent='\u2726 Joyeuses f\u00eates \u2726';
+    }
+  }
+  apply();
+  setInterval(apply,30000);
 })();
 </script>
 </body>

@@ -184,6 +184,16 @@
   #drawer .dr-item{background:none;border:none;color:var(--cream);text-align:left;padding:13px 10px;border-radius:10px;font-size:15px;cursor:pointer;width:100%;margin:0;font-family:'Work Sans',sans-serif;}
   #drawer .dr-item:active{background:var(--bg-card);}
   #drawer #logout-btn{color:#e8836b;margin-top:auto;}
+
+  .ic{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-0.2em;margin-right:7px;flex:none}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:#4aa56e;vertical-align:1px}
+  .dot.off{background:#c9605a}
+  #bell-btn{display:flex;align-items:center;justify-content:center}
+  #bell-btn .ic{margin:0;width:20px;height:20px}
+  #drawer .dr-item{display:flex;align-items:center}
+  #drawer .dr-item .ic{width:18px;height:18px;margin-right:12px;opacity:.85}
+  h3 .ic{opacity:.85}
+  .empty-state .big .ic{width:44px;height:44px;margin:0;opacity:.55}
 </style>
 <style>
 #caisses-panel details{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--bg-raised);}
@@ -217,8 +227,8 @@
 /* ===== Traduction FR / EN du tableau de bord (interface seulement) ===== */
 (function(){
   var KEY='omj_admin_lang';
-  var EXACT={"& K-Dreams — Tableau de bord": "& K-Dreams — Dashboard", "Ajouter la caissière": "Add cashier", "Annulées seulement": "Cancelled only", "Aucune commande pour cette date.": "No orders for this date.", "Aujourd'hui": "Today", "Changer": "Change", "Changer la photo": "Change photo", "Chargement…": "Loading…", "Choisissez le tableau de bord à consulter": "Choose the dashboard to view", "Commandes annulées": "Cancelled orders", "Commandes validées": "Validated orders", "Comptes liés": "Linked accounts", "Continuer avec Google": "Continue with Google", "Espèces": "Cash", "Fermer": "Close", "Lier mon compte Gmail": "Link my Gmail account", "Menus les plus commandés": "Most ordered items", "Message affiché sur une caisse fermée (optionnel)": "Message shown on a closed register (optional)", "Meublés · Lounge · Restaurant": "Furnished rooms · Lounge · Restaurant", "Mon profil": "My profile", "Mot de passe": "Password", "OMJ — Tableau de bord": "OMJ — Dashboard", "Par lieu": "By location", "Par mode de paiement": "By payment method", "Quel établissement ?": "Which establishment?", "Rapport du :": "Report for:", "Restaurant · Rooftop · Jeux · Cigare · Boîte de nuit · Hébergement": "Restaurant · Rooftop · Games · Cigar · Nightclub · Lodging", "Se connecter": "Sign in", "Tableau de bord — Connexion": "Dashboard — Sign in", "Tables les plus commandées": "Most ordered tables", "Total commandes du jour": "Total orders of the day", "Total encaissé ce jour (FCFA)": "Total collected this day (FCFA)", "Tous les paiements": "All payments", "Tous les établissements": "All establishments", "Toutes les caisses (3 établissements)": "All registers (3 establishments)", "Validées + annulées": "Validated + cancelled", "Validées seulement": "Validated only", "Voir tous les établissements ensemble": "View all establishments together", "— activer / désactiver à distance": "— enable / disable remotely", "— code personnel pour chaque caissière": "— personal code for each cashier", "— jour et établissement sélectionnés ci-dessus": "— day and establishment selected above", "— validations et annulations du jour sélectionné": "— validations and cancellations of the selected day", "⎋ Se déconnecter": "⎋ Sign out", "👀 Visites du menu (visiteurs)": "👀 Menu visits (visitors)", "👤 Caissières": "👤 Cashiers", "👤 Mon profil et photo": "👤 My profile and photo", "📥 Télécharger le rapport du jour": "📥 Download the daily report", "🔀 Changer d'établissement": "🔀 Switch establishment", "🔑 Connexions comptes (caisse + admin)": "🔑 Account sign-ins (register + admin)", "🔑 Mot de passe": "🔑 Password", "🔒 Caisses": "🔒 Registers", "🔗 Compte Gmail lié": "🔗 Linked Gmail account", "🕵️ Contrôle": "🕵️ Audit", "🟢 Présence caissière (en direct)": "🟢 Cashier presence (live)", "Code personnel (6 chiffres conseillés)": "Personal code (6 digits recommended)", "Ex. : Caisse fermée, réouverture demain à 8h": "E.g.: Register closed, reopening tomorrow at 8am", "Nom d'utilisateur": "Username", "Nom et prénom de la caissière": "Cashier's full name", "Nouveau mot de passe (6 caractères min.)": "New password (6 characters min.)", "Tous les lieux": "All locations", "Tous les espaces": "All areas", "Site web": "Website", "Terminal (carte)": "Terminal (card)", "Terminal": "Terminal", "Salle de jeu": "Game room", "Espace cigare": "Cigar lounge", "Boîte de nuit": "Nightclub", "à confirmer": "to be confirmed", "Non précisé": "Not specified", "Détail": "Details", "✅ Validée": "✅ Validated", "✕ Annulée": "✕ Cancelled", "Toutes les caisses": "All registers", "K-Dreams — toutes les caisses": "K-Dreams — all registers", "K-Dreams — Toutes les caisses": "K-Dreams — All registers", "🔴 Désactivée": "🔴 Disabled", "🔴 désactivée": "🔴 disabled", "🟢 active": "🟢 active", "🕒 Fermée (hors horaires)": "🕒 Closed (outside hours)", "Activer": "Enable", "Désactiver": "Disable", "Activée": "Enabled", "Désactivée": "Disabled", "Tout activer": "Enable all", "Tout désactiver": "Disable all", "Enregistrer les horaires": "Save hours", "Enregistré ✅": "Saved ✅", "Horaires automatiques": "Automatic hours", "Horaires automatiques (heure du Cameroun)": "Automatic hours (Cameroon time)", "Horaires de cette caisse": "Hours of this register", "Ouvre à": "Opens at", "Ferme à": "Closes at", "Développeur": "Developer", "Propriétaire": "Owner", "inconnu": "unknown", "Jamais connectée": "Never signed in", "Aucune donnée pour ce jour.": "No data for this day.", "Aucune donnée.": "No data.", "Aucune caissière enregistrée.": "No cashier registered.", "Aucune caissière enregistrée pour le moment.": "No cashier registered yet.", "Aucune connexion ce jour-là.": "No sign-ins that day.", "Aucune visite ce jour-là.": "No visits that day.", "Aucune validation ni annulation enregistrée ce jour-là.": "No validation or cancellation recorded that day.", "Supprimer": "Delete", "Marc (Développeur)": "Marc (Developer)", "📥 Télécharger la facture PDF": "📥 Download the PDF invoice", "Identifiants incorrects.": "Incorrect credentials.", "Trop de tentatives, réessaie plus tard.": "Too many attempts, try again later.", "Numéro invalide (format +237...).": "Invalid number (format +237...).", "Code incorrect.": "Incorrect code.", "Déconnecte-toi puis reconnecte-toi, et réessaie.": "Sign out, sign back in, and try again.", "Mot de passe trop court (6 min.).": "Password too short (6 min.).", "Ce compte est déjà utilisé ailleurs.": "This account is already used elsewhere.", "Déjà lié.": "Already linked.", "Fenêtre fermée.": "Window closed.", "Remplis les deux champs.": "Fill in both fields.", "Ce compte n'a pas accès au tableau de bord.": "This account has no access to the dashboard.", "Photo mise à jour ✅": "Photo updated ✅", "Gmail lié ✅": "Gmail linked ✅", "✅ lié": "✅ linked", "non lié": "not linked", "Désactiver toutes les caisses de cet établissement ?": "Disable all registers of this establishment?", "Choisis une heure d'ouverture et une heure de fermeture différentes.": "Choose different opening and closing times.", "Indique un nom et un code de 4 à 8 chiffres.": "Enter a name and a code of 4 to 8 digits.", "Ce code est déjà utilisé : choisis-en un autre.": "This code is already in use: choose another one.", "Erreur 402 — Service suspendu": "Error 402 — Service suspended", "⚠️ nom non vérifié": "⚠️ name not verified"};
-  var FRAG=[[" commande(s) K-Dreams validée(s) contenaient des articles sans prix : le total réel est supérieur au total affiché.", " validated K-Dreams order(s) contained items without a price: the real total is higher than the total shown."], ["Horaires pour toutes les caisses de ", "Hours for all registers of "], ["Verrou d'accès : lecture impossible", "Access lock: read failed"], [" annulation(s) sans motif.", " cancellation(s) without a reason."], ["Lecture impossible : ", "Read failed: "], ["Dernière activité : ", "Last activity: "], [" — Tableau de bord", " — Dashboard"], ["Connectée depuis ", "Signed in since "], ["⚠️ Annulation de ", "⚠️ Cancellation of "], ["Action refusée : ", "Action denied: "], ["Déconnectée à ", "Signed out at "], [" validée(s) · ", " validated · "], [" annulée(s) · ", " cancelled · "], ["✓ Encaissé — ", "✓ Paid — "], [" opérations (", " operations ("], ["En ligne — ", "Online — "], ["Horaires — ", "Hours — "], ["Désactiver ", "Disable "], ["Supprimer ", "Delete "], [" — Caisse", " — Register"], ["Table n° ", "Table no. "], ["Erreur : ", "Error: "], ["Motif : ", "Reason: "], [" cmd · ", " orders · "]];
+var EXACT={"& K-Dreams — Tableau de bord": "& K-Dreams — Dashboard", "Ajouter la caissière": "Add cashier", "Annulées seulement": "Cancelled only", "Aucune commande pour cette date.": "No orders for this date.", "Aujourd'hui": "Today", "Changer": "Change", "Changer la photo": "Change photo", "Chargement…": "Loading…", "Choisissez le tableau de bord à consulter": "Choose the dashboard to view", "Commandes annulées": "Cancelled orders", "Commandes validées": "Validated orders", "Comptes liés": "Linked accounts", "Continuer avec Google": "Continue with Google", "Espèces": "Cash", "Fermer": "Close", "Lier mon compte Gmail": "Link my Gmail account", "Menus les plus commandés": "Most ordered items", "Message affiché sur une caisse fermée (optionnel)": "Message shown on a closed register (optional)", "Meublés · Lounge · Restaurant": "Furnished rooms · Lounge · Restaurant", "Mon profil": "My profile", "Mot de passe": "Password", "OMJ — Tableau de bord": "OMJ — Dashboard", "Par lieu": "By location", "Par mode de paiement": "By payment method", "Quel établissement ?": "Which establishment?", "Rapport du :": "Report for:", "Restaurant · Rooftop · Jeux · Cigare · Boîte de nuit · Hébergement": "Restaurant · Rooftop · Games · Cigar · Nightclub · Lodging", "Se connecter": "Sign in", "Tableau de bord — Connexion": "Dashboard — Sign in", "Tables les plus commandées": "Most ordered tables", "Total commandes du jour": "Total orders of the day", "Total encaissé ce jour (FCFA)": "Total collected this day (FCFA)", "Tous les paiements": "All payments", "Tous les établissements": "All establishments", "Toutes les caisses (3 établissements)": "All registers (3 establishments)", "Validées + annulées": "Validated + cancelled", "Validées seulement": "Validated only", "Voir tous les établissements ensemble": "View all establishments together", "— activer / désactiver à distance": "— enable / disable remotely", "— code personnel pour chaque caissière": "— personal code for each cashier", "— jour et établissement sélectionnés ci-dessus": "— day and establishment selected above", "— validations et annulations du jour sélectionné": "— validations and cancellations of the selected day", "Se déconnecter": "Sign out", "Visites du menu (visiteurs)": "Menu visits (visitors)", "Caissières": "Cashiers", "Mon profil et photo": "My profile and photo", "Télécharger le rapport du jour": "Download the daily report", "Changer d'établissement": "Switch establishment", "Connexions comptes (caisse + admin)": "Account sign-ins (register + admin)", "Caisses": "Registers", "Compte Gmail lié": "Linked Gmail account", "Contrôle": "Audit", "Présence caissière (en direct)": "Cashier presence (live)", "Code personnel (6 chiffres conseillés)": "Personal code (6 digits recommended)", "Ex. : Caisse fermée, réouverture demain à 8h": "E.g.: Register closed, reopening tomorrow at 8am", "Nom d'utilisateur": "Username", "Nom et prénom de la caissière": "Cashier's full name", "Nouveau mot de passe (6 caractères min.)": "New password (6 characters min.)", "Tous les lieux": "All locations", "Tous les espaces": "All areas", "Site web": "Website", "Terminal (carte)": "Terminal (card)", "Terminal": "Terminal", "Salle de jeu": "Game room", "Espace cigare": "Cigar lounge", "Boîte de nuit": "Nightclub", "à confirmer": "to be confirmed", "Non précisé": "Not specified", "Détail": "Details", "Validée": "Validated", "Annulée": "Cancelled", "Toutes les caisses": "All registers", "K-Dreams — toutes les caisses": "K-Dreams — all registers", "K-Dreams — Toutes les caisses": "K-Dreams — All registers", "Désactivée": "Disabled", "désactivée": "disabled", "active": "active", "Fermée (hors horaires)": "Closed (outside hours)", "Activer": "Enable", "Désactiver": "Disable", "Activée": "Enabled", "Tout activer": "Enable all", "Tout désactiver": "Disable all", "Enregistrer les horaires": "Save hours", "Enregistré": "Saved", "Horaires automatiques": "Automatic hours", "Horaires automatiques (heure du Cameroun)": "Automatic hours (Cameroon time)", "Horaires de cette caisse": "Hours of this register", "Ouvre à": "Opens at", "Ferme à": "Closes at", "Développeur": "Developer", "Propriétaire": "Owner", "inconnu": "unknown", "Jamais connectée": "Never signed in", "Aucune donnée pour ce jour.": "No data for this day.", "Aucune donnée.": "No data.", "Aucune caissière enregistrée.": "No cashier registered.", "Aucune caissière enregistrée pour le moment.": "No cashier registered yet.", "Aucune connexion ce jour-là.": "No sign-ins that day.", "Aucune visite ce jour-là.": "No visits that day.", "Aucune validation ni annulation enregistrée ce jour-là.": "No validation or cancellation recorded that day.", "Supprimer": "Delete", "Marc (Développeur)": "Marc (Developer)", "Télécharger la facture PDF": "Download the PDF invoice", "Identifiants incorrects.": "Incorrect credentials.", "Trop de tentatives, réessaie plus tard.": "Too many attempts, try again later.", "Numéro invalide (format +237...).": "Invalid number (format +237...).", "Code incorrect.": "Incorrect code.", "Déconnecte-toi puis reconnecte-toi, et réessaie.": "Sign out, sign back in, and try again.", "Mot de passe trop court (6 min.).": "Password too short (6 min.).", "Ce compte est déjà utilisé ailleurs.": "This account is already used elsewhere.", "Déjà lié.": "Already linked.", "Fenêtre fermée.": "Window closed.", "Remplis les deux champs.": "Fill in both fields.", "Ce compte n'a pas accès au tableau de bord.": "This account has no access to the dashboard.", "Photo mise à jour": "Photo updated", "Gmail lié": "Gmail linked", "lié": "linked", "non lié": "not linked", "Désactiver toutes les caisses de cet établissement ?": "Disable all registers of this establishment?", "Choisis une heure d'ouverture et une heure de fermeture différentes.": "Choose different opening and closing times.", "Indique un nom et un code de 4 à 8 chiffres.": "Enter a name and a code of 4 to 8 digits.", "Ce code est déjà utilisé : choisis-en un autre.": "This code is already in use: choose another one.", "Erreur 402 — Service suspendu": "Error 402 — Service suspended", "nom non vérifié": "name not verified"};
+var FRAG=[["commande(s) K-Dreams validée(s) contenaient des articles sans prix : le total réel est supérieur au total affiché.", "validated K-Dreams order(s) contained items without a price: the real total is higher than the total shown."], ["Horaires pour toutes les caisses de ", "Hours for all registers of "], ["Verrou d'accès : lecture impossible", "Access lock: read failed"], ["annulation(s) sans motif.", "cancellation(s) without a reason."], ["Lecture impossible : ", "Read failed: "], ["Dernière activité : ", "Last activity: "], ["— Tableau de bord", "— Dashboard"], ["Connectée depuis ", "Signed in since "], ["Annulation de ", "Cancellation of "], ["Action refusée : ", "Action denied: "], ["Déconnectée à ", "Signed out at "], ["validée(s) · ", "validated · "], ["annulée(s) · ", "cancelled · "], ["Encaissé — ", "Paid — "], ["opérations (", "operations ("], ["En ligne — ", "Online — "], ["Horaires — ", "Hours — "], ["Désactiver ", "Disable "], ["Supprimer ", "Delete "], ["— Caisse", "— Register"], ["Table n° ", "Table no. "], ["Erreur : ", "Error: "], ["Motif : ", "Reason: "], ["cmd · ", "orders · "]];
   var lang='fr';
   try{ lang = localStorage.getItem(KEY) || ((navigator.language||'fr').toLowerCase().indexOf('en')===0 ? 'en' : 'fr'); }catch(e){}
   window.OMJ_LANG = lang;
@@ -253,8 +263,8 @@
     }
   }
   function updateButtons(){
-    var label = lang==='en' ? '\ud83c\udf10 Fran\u00e7ais' : '\ud83c\udf10 English';
-    ['lang-btn','lang-btn-login'].forEach(function(id){ var b=document.getElementById(id); if(b) b.textContent=label; });
+    var label = lang==='en' ? 'Fran\u00e7ais' : 'English';
+    ['lang-btn','lang-btn-login'].forEach(function(id){ var b=document.getElementById(id); if(b) b.innerHTML='<svg class="ic"><use href="#i-globe"/></svg>'+label; });
   }
   function toggle(){
     try{ localStorage.setItem(KEY, lang==='en' ? 'fr' : 'en'); }catch(e){}
@@ -280,6 +290,28 @@
 </script>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+<symbol id="i-switch" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+</svg>
 
 <div id="login-screen">
   <h1>O'Mba'p, <span>K Stay</span> & K-Dreams</h1>
@@ -289,7 +321,7 @@
   <button id="login-btn" type="button">Se connecter</button>
   <button id="google-login-btn" type="button" style="background:none;border:1px solid var(--line);color:var(--cream)">Continuer avec Google</button>
   <div id="login-error"></div>
-  <button id="lang-btn-login" type="button" style="background:none;border:none;color:var(--cream-dim);font-size:13px;margin-top:6px;">🌐 English</button>
+  <button id="lang-btn-login" type="button" style="background:none;border:none;color:var(--cream-dim);font-size:13px;margin-top:6px;"><svg class="ic"><use href="#i-globe"/></svg>English</button>
 </div>
 
 <div id="etab-select-screen" class="hidden">
@@ -311,7 +343,7 @@
   <header>
     <button id="menu-btn" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
     <h1 id="app-title">O'Mba'p, <span>K Stay</span> & K-Dreams — Tableau de bord</h1>
-    <button id="bell-btn" type="button" aria-label="Notifications">🔔<span id="bell-badge" class="nbadge hidden">0</span></button>
+    <button id="bell-btn" type="button" aria-label="Notifications"><svg class="ic"><use href="#i-bell"/></svg><span id="bell-badge" class="nbadge hidden">0</span></button>
     <button id="avatar-btn" class="avatar" type="button" title="Menu" style="margin:0"></button>
   </header>
   <div id="drawer-overlay"></div>
@@ -320,21 +352,21 @@
       <div id="dr-photo" class="avatar" data-go="pm-photo" style="width:64px;height:64px;font-size:26px;margin:0 0 10px"></div>
       <div id="admin-name-val"></div><div id="dr-role"></div>
     </div>
-    <button class="dr-item" id="dr-reports" type="button">📁 Mes rapports</button>
-    <button class="dr-item" id="dr-notifs" type="button">🔔 Notifications</button>
-    <button class="dr-item" type="button" data-go="pm-photo">👤 Mon profil et photo</button>
-    <button class="dr-item" type="button" data-go="pm-newpass">🔑 Mot de passe</button>
-    <button class="dr-item" type="button" data-go="pm-google">🔗 Compte Gmail lié</button>
-    <button class="dr-item" id="switch-etab-btn" type="button">🔀 Changer d'établissement</button>
-    <button class="dr-item" id="lang-btn" type="button">🌐 English</button>
-    <button class="dr-item" id="logout-btn" type="button">⎋ Se déconnecter</button>
+    <button class="dr-item" id="dr-reports" type="button"><svg class="ic"><use href="#i-folder"/></svg>Mes rapports</button>
+    <button class="dr-item" id="dr-notifs" type="button"><svg class="ic"><use href="#i-bell"/></svg>Notifications</button>
+    <button class="dr-item" type="button" data-go="pm-photo"><svg class="ic"><use href="#i-user"/></svg>Mon profil et photo</button>
+    <button class="dr-item" type="button" data-go="pm-newpass"><svg class="ic"><use href="#i-key"/></svg>Mot de passe</button>
+    <button class="dr-item" type="button" data-go="pm-google"><svg class="ic"><use href="#i-link"/></svg>Compte Gmail lié</button>
+    <button class="dr-item" id="switch-etab-btn" type="button"><svg class="ic"><use href="#i-switch"/></svg>Changer d'établissement</button>
+    <button class="dr-item" id="lang-btn" type="button"><svg class="ic"><use href="#i-globe"/></svg>English</button>
+    <button class="dr-item" id="logout-btn" type="button"><svg class="ic"><use href="#i-logout"/></svg>Se déconnecter</button>
   </aside>
 
   <div class="date-row">
     <label for="filter-date">Rapport du :</label>
     <input type="date" id="filter-date">
     <button id="today-btn" type="button">Aujourd'hui</button>
-    <button id="download-report-btn" type="button">📥 Télécharger le rapport du jour</button>
+    <button id="download-report-btn" type="button"><svg class="ic"><use href="#i-download"/></svg>Télécharger le rapport du jour</button>
   </div>
 
   <div class="stats-row">
@@ -370,7 +402,9 @@
 
   <div id="verrou-panel" class="panel-row hidden">
     <div class="panel" style="grid-column: 1 / -1;">
-      <h3>🔐 Verrous à distance <small style="font-weight:400;color:var(--cream-dim);font-size:11px;">— menus, caisses et dashboard du patron (développeur seulement)</small></h3>
+      <h3><svg class="ic"><use href="#i-gear"/></svg>Verrous à distance <small style="font-weight:400;color:var(--cream-dim);font-size:11px;">— menus, caisses et dashboard du patron (développeur seulement)</small></h3>
+      <div style="font-weight:700;margin:12px 0 6px;"><svg class="ic"><use href="#i-card"/></svg>Paiement en ligne du menu client</div>
+      <div id="paiement-box"></div>
       <div id="verrou-box"><div class="panel-empty">Chargement…</div></div>
       <button id="verrou-msg-save" class="ct-btn" type="button" style="margin-top:8px;">Enregistrer les messages et codes</button>
     </div>
@@ -378,11 +412,11 @@
 
   <div id="connections-panel" class="panel-row hidden">
     <div class="panel">
-      <h3>🔑 Connexions comptes (caisse + admin) <small style="font-weight:400; color:var(--cream-dim); font-size:11px;">— jour et établissement sélectionnés ci-dessus</small></h3>
+      <h3><svg class="ic"><use href="#i-key"/></svg>Connexions comptes (caisse + admin) <small style="font-weight:400; color:var(--cream-dim); font-size:11px;">— jour et établissement sélectionnés ci-dessus</small></h3>
       <div id="connections-log"><div class="panel-empty">Chargement…</div></div>
     </div>
     <div class="panel">
-      <h3>👀 Visites du menu (visiteurs) <small style="font-weight:400; color:var(--cream-dim); font-size:11px;">— jour et établissement sélectionnés ci-dessus</small></h3>
+      <h3><svg class="ic"><use href="#i-eye"/></svg>Visites du menu (visiteurs) <small style="font-weight:400; color:var(--cream-dim); font-size:11px;">— jour et établissement sélectionnés ci-dessus</small></h3>
       <div id="visits-log"><div class="panel-empty">Chargement…</div></div>
     </div>
   </div>
@@ -415,7 +449,7 @@
 
   <div class="panel-row" id="caisses-panel">
     <div class="panel" style="grid-column: 1 / -1;">
-      <h3>🔒 Caisses <small style="font-weight:400;color:var(--cream-dim);font-size:11px;">— activer / désactiver à distance</small></h3>
+      <h3><svg class="ic"><use href="#i-lock"/></svg>Caisses <small style="font-weight:400;color:var(--cream-dim);font-size:11px;">— activer / désactiver à distance</small></h3>
       <div id="caisses-box"><div class="panel-empty">Chargement…</div></div>
       <label for="caisses-msg" style="font-size:12px;color:var(--cream-dim);display:block;margin-top:10px;">Message affiché sur une caisse fermée (optionnel)</label>
       <input id="caisses-msg" type="text" placeholder="Ex. : Caisse fermée, réouverture demain à 8h">
@@ -424,14 +458,14 @@
 
   <div class="panel-row" id="controle-panel">
     <div class="panel" style="grid-column: 1 / -1;">
-      <h3>🕵️ Contrôle <small style="font-weight:400;color:var(--cream-dim);font-size:11px;">— validations et annulations du jour sélectionné</small></h3>
+      <h3><svg class="ic"><use href="#i-shield"/></svg>Contrôle <small style="font-weight:400;color:var(--cream-dim);font-size:11px;">— validations et annulations du jour sélectionné</small></h3>
       <div id="controle-box"><div class="panel-empty">Chargement…</div></div>
     </div>
   </div>
 
   <div class="panel-row" id="caissieres-panel">
     <div class="panel" style="grid-column: 1 / -1;">
-      <h3>👤 Caissières <small style="font-weight:400;color:var(--cream-dim);font-size:11px;">— code personnel pour chaque caissière</small></h3>
+      <h3><svg class="ic"><use href="#i-user"/></svg>Caissières <small style="font-weight:400;color:var(--cream-dim);font-size:11px;">— code personnel pour chaque caissière</small></h3>
       <input id="cq-name" class="ct-in" type="text" placeholder="Nom et prénom de la caissière">
       <input id="cq-code" class="ct-in" type="text" inputmode="numeric" maxlength="8" placeholder="Code personnel (6 chiffres conseillés)">
       <select id="cq-etab" class="ct-in"><optgroup label="O'Mba'p Lounge"><option value="ombap">O'Mba'p — Rooftop + Restaurant</option><option value="ombap_rooftop">O'Mba'p — Rooftop</option><option value="ombap_restaurant">O'Mba'p — Restaurant</option></optgroup><option value="kstay">K Stay — Caisse</option><optgroup label="K-Dreams"><option value="etab:kdreams">K-Dreams — Toutes les caisses</option><option value="kd_restaurant">K-Dreams — Restaurant</option><option value="kd_rooftop">K-Dreams — Rooftop</option><option value="kd_salle_de_jeu">K-Dreams — Salle de jeu</option><option value="kd_espace_cigare">K-Dreams — Espace cigare</option><option value="kd_boite_de_nuit">K-Dreams — Boîte de nuit</option><option value="kd_hebergement">K-Dreams — Hébergement</option></optgroup><option value="all">Toutes les caisses (3 établissements)</option></select>
@@ -442,14 +476,14 @@
 
   <div class="panel-row" id="presence-panel">
     <div class="panel" style="grid-column: 1 / -1;">
-      <h3>🟢 Présence caissière (en direct)</h3>
+      <h3><svg class="ic"><use href="#i-activity"/></svg>Présence caissière (en direct)</h3>
       <div id="presence-log"><div class="panel-empty">Chargement…</div></div>
     </div>
   </div>
 
   <main>
     <div id="empty-state" class="empty-state hidden">
-      <div class="big">🗂️</div>
+      <div class="big"><svg class="ic"><use href="#i-folder"/></svg></div>
       Aucune commande pour cette date.
     </div>
     <div id="orders-list"></div>
@@ -499,7 +533,7 @@
     overlay.id = 'access-lock-overlay';
     overlay.style.cssText = 'position:fixed;inset:0;background:#f4f4f4;color:#3c3c3c;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;font-family:Arial,Helvetica,sans-serif;';
     overlay.innerHTML =
-      '<div style="font-size:42px;margin-bottom:14px;color:#c0392b;">⚠️</div>' +
+      '<div style="margin-bottom:14px;color:#c0392b;"><svg class="ic" style="width:44px;height:44px;margin:0"><use href="#i-alert"/></svg></div>' +
       '<div style="font-size:20px;font-weight:700;margin-bottom:8px;color:#2b2b2b;">Erreur 402 — Service suspendu</div>' +
       '<div style="color:#5a5a5a;font-size:14.5px;max-width:340px;line-height:1.6;margin-bottom:18px;">' +
       (message || "L'accès à ce service a été suspendu suite à un problème de facturation sur l'abonnement associé. Le service sera automatiquement rétabli dès régularisation. Pour toute question, contactez votre prestataire technique.") +
@@ -605,7 +639,7 @@
   const pmStatus = (m) => { $('pm-status').textContent = m || ''; };
   function renderLinks(){
     const ids = (currentUser.providerData || []).map(p => p.providerId);
-    $('pm-links').innerHTML = 'Gmail : ' + (ids.includes('google.com') ? '✅ lié' : 'non lié');
+    $('pm-links').innerHTML = 'Gmail : ' + (ids.includes('google.com') ? 'lié' : 'non lié');
   }
   const setDrawer = (o) => { $('drawer').classList.toggle('open', o); $('drawer-overlay').classList.toggle('open', o); };
   const openProfile = (id) => { renderLinks(); pmStatus(''); $('profile-modal').classList.remove('hidden'); setTimeout(() => $(id).scrollIntoView({block:'center'}), 50); };
@@ -622,14 +656,14 @@
       const m = Math.min(im.width, im.height);
       c.getContext('2d').drawImage(im, (im.width-m)/2, (im.height-m)/2, m, m, 0, 0, 200, 200);
       db.collection('admins').doc(currentUser.uid).set({photo: c.toDataURL('image/jpeg', 0.7)}, {merge:true})
-        .then(() => pmStatus('Photo mise à jour ✅')).catch(err => pmStatus(msg(err)));
+        .then(() => pmStatus('Photo mise à jour')).catch(err => pmStatus(msg(err)));
     }; im.src = r.result; };
     r.readAsDataURL(f);
   });
   $('pm-passbtn').addEventListener('click', () => {
-    currentUser.updatePassword($('pm-newpass').value).then(() => { $('pm-newpass').value=''; pmStatus('Mot de passe changé ✅'); }).catch(e => pmStatus(msg(e)));
+    currentUser.updatePassword($('pm-newpass').value).then(() => { $('pm-newpass').value=''; pmStatus('Mot de passe changé'); }).catch(e => pmStatus(msg(e)));
   });
-  $('pm-google').addEventListener('click', () => currentUser.linkWithPopup(new firebase.auth.GoogleAuthProvider()).then(() => { renderLinks(); pmStatus('Gmail lié ✅'); }).catch(e => pmStatus(msg(e))));
+  $('pm-google').addEventListener('click', () => currentUser.linkWithPopup(new firebase.auth.GoogleAuthProvider()).then(() => { renderLinks(); pmStatus('Gmail lié'); }).catch(e => pmStatus(msg(e))));
 
   function showEtabSelect(){
     document.getElementById('login-screen').classList.add('hidden');
@@ -994,21 +1028,21 @@
       ).join('');
       const methodLabel = PAYMENT_LABELS[o.paymentMethod] || 'Non précisé';
       const statusLine = outcome === 'annulee'
-        ? `<div class="oc-payment cancelled">✕ Annulée${o.cancelReason ? ' — ' + escH(o.cancelReason) : ''}</div>`
-        : `<div class="oc-payment">✓ Encaissé — <b>${methodLabel}</b></div>`;
+        ? `<div class="oc-payment cancelled"><svg class="ic"><use href="#i-x"/></svg>Annulée${o.cancelReason ? ' — ' + escH(o.cancelReason) : ''}</div>`
+        : `<div class="oc-payment"><svg class="ic"><use href="#i-check"/></svg>Encaissé — <b>${methodLabel}</b></div>`;
 
       card.innerHTML = `
         <div class="oc-head">
           <div><span class="oc-table">Table n° ${o.table || '—'}</span><span class="oc-loc">${etabLabel(o)}</span></div>
           <div class="oc-meta">
-            <div class="oc-name">${escH(o.customerName || 'Client')} · 📞 ${escH(o.customerPhone || '—')}</div>
+            <div class="oc-name">${escH(o.customerName || 'Client')} · <svg class="ic"><use href="#i-phone"/></svg>${escH(o.customerPhone || '—')}</div>
             <div>${fmtDateTime(o.archivedAt || o.paymentValidatedAt || o.createdAt)} · ${o.orderRef || ''}</div>
           </div>
         </div>
         <div class="oc-items">${itemsHtml}</div>
         <div class="oc-total"><span>Total</span><span>${(o.total||0).toLocaleString('fr-FR')} FCFA</span></div>
         ${statusLine}
-        ${outcome !== 'annulee' ? `<div class="oc-actions"><button class="oc-btn" data-id="${o.id}">📥 Télécharger la facture PDF</button></div>` : ''}
+        ${outcome !== 'annulee' ? `<div class="oc-actions"><button class="oc-btn" data-id="${o.id}"><svg class="ic"><use href="#i-download"/></svg>Télécharger la facture PDF</button></div>` : ''}
       `;
       listEl.appendChild(card);
     });
@@ -1161,13 +1195,13 @@
   }
   const openRp = (mode) => { rpMode = mode; $('rp-modal').classList.remove('hidden'); mode === 'reports' ? renderReports() : renderNotifs(); };
   function renderReports(){
-    $('rp-title').textContent = '📁 Mes rapports';
+    $('rp-title').innerHTML = '<svg class="ic"><use href="#i-folder"/></svg>Mes rapports';
     const f = $('filter-etablissement').value;
     const rows = rapportsDocs.filter(r => !f || r.etab === f || r.etab === '');
     if(!rows.length){ $('rp-body').innerHTML = '<div class="panel-empty">' + (rapportsReady ? 'Aucun rapport enregistré pour le moment. Ils apparaissent ici après chaque journée, ou quand tu télécharges un rapport.' : 'Lecture impossible : la règle Firestore « rapports » n\'est pas encore publiée.') + '</div>'; return; }
     $('rp-body').innerHTML = rows.map(r => '<div class="rp-row"><span class="rp-t">' + new Date(r.date + 'T12:00:00').toLocaleDateString('fr-FR', {weekday:'short', day:'numeric', month:'long', year:'numeric'}) + '</span><span class="rp-tag">' + (r.auto ? 'Auto' : 'Téléchargé') + '</span><br>' +
       escH(ETAB_NAMES[r.etab || '']) + '<br><b>' + (r.revenue || 0).toLocaleString('fr-FR') + ' FCFA</b> · ' + (r.validated || 0) + ' validée(s) · ' + (r.cancelled || 0) + ' annulée(s)<br>' +
-      '<button class="pm-btn alt" type="button" data-rd="' + r.date + '" data-re="' + (r.etab || '') + '" style="margin:6px 0 0">📥 PDF</button></div>').join('');
+      '<button class="pm-btn alt" type="button" data-rd="' + r.date + '" data-re="' + (r.etab || '') + '" style="margin:6px 0 0"><svg class="ic"><use href="#i-download"/></svg>PDF</button></div>').join('');
   }
   $('rp-body').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-rd]'); if(!b) return;
@@ -1184,12 +1218,12 @@
       const where = escH(CAISSE_LABELS[a.caisse] || a.caisse || ''), who = escH(a.cashier || '—'), when = camDay(a.tsMs) + ' ' + camHour(a.tsMs);
       if(a.type === 'annulation'){
         const big = (a.total || 0) >= 20000;
-        list.push({ ms: a.tsMs, html: '<span class="rp-t">' + (big ? '🚨' : '✕') + ' Annulation de ' + fcfa(a.total) + '</span><br>' + who + ' · ' + where + (a.table ? ' · Table ' + escH(a.table) : '') + '<br>' + (a.motif ? 'Motif : ' + escH(a.motif) : '⚠️ Sans motif') + '<br><small>' + when + '</small>' });
+        list.push({ ms: a.tsMs, html: '<span class="rp-t">' + (big ? '<svg class="ic"><use href="#i-alert"/></svg>' : '<svg class="ic"><use href="#i-x"/></svg>') + 'Annulation de ' + fcfa(a.total) + '</span><br>' + who + ' · ' + where + (a.table ? ' · Table ' + escH(a.table) : '') + '<br>' + (a.motif ? 'Motif : ' + escH(a.motif) : '<svg class="ic"><use href="#i-alert"/></svg>Sans motif') + '<br><small>' + when + '</small>' });
       } else if(!a.verified){
-        list.push({ ms: a.tsMs, html: '<span class="rp-t">⚠️ Nom non vérifié</span><br>' + who + ' a encaissé ' + fcfa(a.total) + ' · ' + where + '<br><small>' + when + '</small>' });
+        list.push({ ms: a.tsMs, html: '<span class="rp-t"><svg class="ic"><use href="#i-alert"/></svg>Nom non vérifié</span><br>' + who + ' a encaissé ' + fcfa(a.total) + ' · ' + where + '<br><small>' + when + '</small>' });
       }
     });
-    rapportsDocs.forEach(r => { if(r.auto && (r.createdMs || 0) >= since && (!f || r.etab === f)) list.push({ ms: r.createdMs, html: '<span class="rp-t">📁 Rapport du ' + new Date(r.date + 'T12:00:00').toLocaleDateString('fr-FR') + ' enregistré</span><br>' + escH(ETAB_NAMES[r.etab || '']) + ' · ' + (r.revenue || 0).toLocaleString('fr-FR') + ' FCFA' }); });
+    rapportsDocs.forEach(r => { if(r.auto && (r.createdMs || 0) >= since && (!f || r.etab === f)) list.push({ ms: r.createdMs, html: '<span class="rp-t"><svg class="ic"><use href="#i-folder"/></svg>Rapport du ' + new Date(r.date + 'T12:00:00').toLocaleDateString('fr-FR') + ' enregistré</span><br>' + escH(ETAB_NAMES[r.etab || '']) + ' · ' + (r.revenue || 0).toLocaleString('fr-FR') + ' FCFA' }); });
     return list.sort((a, b) => b.ms - a.ms).slice(0, 60);
   }
   function updateBell(){
@@ -1197,7 +1231,7 @@
     b.textContent = n > 99 ? '99+' : n; b.classList.toggle('hidden', !n);
   }
   function renderNotifs(){
-    $('rp-title').textContent = '🔔 Notifications';
+    $('rp-title').innerHTML = '<svg class="ic"><use href="#i-bell"/></svg>Notifications';
     const seen = getSeen(), list = buildNotifs();
     $('rp-body').innerHTML = list.length ? list.map(x => '<div class="rp-row' + (x.ms > seen ? ' unread' : '') + '">' + x.html + '</div>').join('') : '<div class="panel-empty">Rien à signaler.</div>';
     localStorage.setItem(seenKey(), String(Date.now())); updateBell();
@@ -1271,7 +1305,7 @@
     doc.roundedRect(14, y, 50, 12, 2, 2, 'F');
     doc.setTextColor(255,255,255);
     doc.setFontSize(12);
-    doc.text('✓ SOLDÉE', 39, y + 8, {align:'center'});
+    doc.text('SOLDÉE', 39, y + 8, {align:'center'});
 
     y += 26;
     if(y > 185){ doc.addPage(); y = 24; }
@@ -1321,14 +1355,14 @@ function effOpen(id){
   return !(hh && hh.actif && !inWindow(hh));
 }
 function statusTxt(id){
-  if(caissesState.etat[id] === false) return '🔴 Désactivée';
+  if(caissesState.etat[id] === false) return '<i class="dot off"></i>Désactivée';
   const hh = schedOf(id);
-  if(hh && hh.actif && !inWindow(hh)) return '🕒 Fermée (hors horaires)';
-  return '🟢 Ouverte';
+  if(hh && hh.actif && !inWindow(hh)) return '<svg class="ic"><use href="#i-clock"/></svg>Fermée (hors horaires)';
+  return '<i class="dot"></i>Ouverte';
 }
 function schedHTML(ids, title){
   const f = schedOf(ids[0]) || {};
-  return '<div class="cs-sched" data-sched="' + ids.join(',') + '"><div class="cs-st">⏰ ' + title + '</div>' +
+  return '<div class="cs-sched" data-sched="' + ids.join(',') + '"><div class="cs-st"><svg class="ic"><use href="#i-clock"/></svg>' + title + '</div>' +
     '<label><input type="checkbox" class="cs-auto"' + (f.actif ? ' checked' : '') + '> Horaires automatiques (heure du Cameroun)</label>' +
     '<div class="cs-times"><label>Ouvre à <input type="time" class="cs-ouv" value="' + (f.ouv || '08:00') + '"></label>' +
     '<label>Ferme à <input type="time" class="cs-fer" value="' + (f.fer || '22:00') + '"></label></div>' +
@@ -1344,18 +1378,18 @@ function renderCaisses(){
       (multi ? '<div class="cs-all"><button type="button" data-ids="' + ids.join(',') + '" data-val="1">Tout activer</button><button type="button" data-ids="' + ids.join(',') + '" data-val="0" data-confirm="1">Tout désactiver</button></div>' : '') +
       g.items.map(([id, l]) => {
         const on = caissesState.etat[id] !== false, hh = schedOf(id);
-        const row = '<div class="cs-row"><div><span>' + l + '</span><div class="cs-sub">' + statusTxt(id) + (hh && hh.actif ? ' · ⏰ ' + fh(hh.ouv) + ' → ' + fh(hh.fer) : '') + '</div></div>' +
+        const row = '<div class="cs-row"><div><span>' + l + '</span><div class="cs-sub">' + statusTxt(id) + (hh && hh.actif ? ' · ' + fh(hh.ouv) + ' → ' + fh(hh.fer) : '') + '</div></div>' +
           '<button type="button" class="cs-sw ' + (on ? 'on' : 'off') + '" data-ids="' + id + '" data-val="' + (on ? 0 : 1) + '">' + (on ? 'Activée' : 'Désactivée') + '</button></div>';
-        return multi ? row + '<details data-k="s-' + id + '"' + (csOpen.has('s-' + id) ? ' open' : '') + '><summary><span>⏰ Horaires — ' + l + '</span></summary>' + schedHTML([id], 'Horaires de cette caisse') + '</details>' : row;
+        return multi ? row + '<details data-k="s-' + id + '"' + (csOpen.has('s-' + id) ? ' open' : '') + '><summary><span><svg class="ic"><use href="#i-clock"/></svg>Horaires — ' + l + '</span></summary>' + schedHTML([id], 'Horaires de cette caisse') + '</details>' : row;
       }).join('') +
       (multi ? schedHTML(ids, 'Horaires pour toutes les caisses de ' + g.label) : schedHTML(ids, 'Horaires automatiques')) + '</details>';
   }).join('');
 }
 /* ===== VERROUS À DISTANCE — Firestore system/site_status ===== */
 const VERROU_GROUPS = [
-  ['🌐 Menus clients', [['all','Tous les menus'],['ombap',"O'Mba'p Lounge"],['kstay','K Stay'],['kdreams','K-Dreams']]],
-  ['💳 Applications des caisses', [['caisses','Toutes les caisses'],['caisses_ombap',"Caisses O'Mba'p"],['caisses_kstay','Caisse K Stay'],['caisses_kdreams','Caisses K-Dreams']]],
-  ['🔑 Dashboard du patron', [['boss','Dashboard du patron (bloqué pour lui seulement)']]]
+  ['<svg class="ic"><use href="#i-globe"/></svg>Menus clients', [['all','Tous les menus'],['ombap',"O'Mba'p Lounge"],['kstay','K Stay'],['kdreams','K-Dreams']]],
+  ['<svg class="ic"><use href="#i-card"/></svg>Applications des caisses', [['caisses','Toutes les caisses'],['caisses_ombap',"Caisses O'Mba'p"],['caisses_kstay','Caisse K Stay'],['caisses_kdreams','Caisses K-Dreams']]],
+  ['<svg class="ic"><use href="#i-key"/></svg>Dashboard du patron', [['boss','Dashboard du patron (bloqué pour lui seulement)']]]
 ];
 const vMsgKey = (k) => k === 'all' ? 'message' : 'message_' + k;
 const vCodeKey = (k) => k === 'all' ? 'code' : 'code_' + k;
@@ -1379,7 +1413,7 @@ function buildVerrou(){
 function updateVerrou(){
   document.querySelectorAll('#verrou-box [data-row]').forEach(row => {
     const k = row.dataset.row, on = verrouState[k] === true;
-    row.querySelector('.v-state').textContent = on ? (k === 'boss' ? '🔴 bloqué' : '🔴 verrouillé') : '🟢 accessible';
+    row.querySelector('.v-state').innerHTML = on ? '<i class="dot off"></i>' + (k === 'boss' ? 'bloqué' : 'verrouillé') : '<i class="dot"></i>accessible';
     const b = row.querySelector('button');
     b.textContent = on ? 'Déverrouiller' : 'Verrouiller';
     b.className = 'ct-btn' + (on ? '' : ' alt');
@@ -1388,6 +1422,19 @@ function updateVerrou(){
     if(document.activeElement !== m) m.value = verrouState[vMsgKey(k)] || '';
     if(document.activeElement !== c) c.value = verrouState[vCodeKey(k)] || '';
   });
+}
+/* ===== PAIEMENT EN LIGNE DU MENU — Firestore system/site_status, champ paiement_<id> (true = activé, absent = désactivé) ===== */
+const PAIEMENT_ITEMS = [['ombap', "Menu O'Mba'p Lounge"]];
+function renderPaiement(){
+  const box = document.getElementById('paiement-box'); if(!box) return;
+  box.innerHTML = PAIEMENT_ITEMS.map(([k, label]) => {
+    const on = verrouState['paiement_' + k] === true;
+    return '<div style="border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+      '<span><b>' + label + '</b> — <i class="dot' + (on ? '' : ' off') + '"></i>' + (on ? 'activé' : 'désactivé') + '</span>' +
+      '<button class="ct-btn' + (on ? '' : ' alt') + '" type="button" data-pk="' + k + '" data-pv="' + (on ? '0' : '1') + '">' + (on ? 'Désactiver' : 'Activer') + '</button></div>' +
+      '<div style="font-size:12px;color:var(--cream-dim);margin-top:6px;">' + (on ? 'Les clients peuvent choisir un mode de paiement et envoyer leur commande.' : 'Les clients voient « Paiement momentanément indisponible ».') + '</div></div>';
+  }).join('');
 }
 function subscribeVerrou(){
   if(unsubVerrou) return;
@@ -1403,6 +1450,13 @@ function subscribeVerrou(){
     const d = {}; d[k] = val;
     verrouRef().set(d, { merge: true }).catch(err => alert('Action refusée : ' + err.message));
   });
+  document.getElementById('paiement-box').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-pk]'); if(!b) return;
+    const val = b.dataset.pv === '1';
+    if(val && !confirm('Activer le paiement en ligne ? Les clients pourront payer et envoyer leurs commandes depuis le menu.')) return;
+    const d = {}; d['paiement_' + b.dataset.pk] = val;
+    verrouRef().set(d, { merge: true }).catch(err => alert('Action refusée : ' + err.message));
+  });
   document.getElementById('verrou-msg-save').addEventListener('click', () => {
     const d = {};
     for(const row of box.querySelectorAll('[data-row]')){
@@ -1412,12 +1466,13 @@ function subscribeVerrou(){
       d[vCodeKey(k)] = code;
     }
     verrouRef().set(d, { merge: true })
-      .then(() => alert('Messages et codes enregistrés ✅'))
+      .then(() => alert('Messages et codes enregistrés'))
       .catch(err => alert('Action refusée : ' + err.message));
   });
   unsubVerrou = verrouRef().onSnapshot((snap) => {
     verrouState = snap.exists ? snap.data() : {};
     updateVerrou();
+    renderPaiement();
   }, (e) => { box.innerHTML = '<div class="panel-empty">Lecture impossible : ' + escH(e.message) + '</div>'; });
 }
 
@@ -1437,7 +1492,7 @@ function subscribeCaisses(){
     if(actif && (!ouv || !fer || ouv === fer)) return alert("Choisis une heure d'ouverture et une heure de fermeture différentes.");
     const hor = {}; ids.forEach(i => { hor[i] = { actif: actif, ouv: ouv || '08:00', fer: fer || '22:00' }; });
     caissesRef().set({ horaires: hor }, { merge: true })
-      .then(() => { b.textContent = 'Enregistré ✅'; })
+      .then(() => { b.textContent = 'Enregistré'; })
       .catch(err => alert('Action refusée : ' + err.message));
   });
   setInterval(() => { if(!box.contains(document.activeElement)) renderCaisses(); }, 60000);
@@ -1481,17 +1536,17 @@ function renderControle(){
   const alerts = [];
   Object.entries(by).forEach(([k, s]) => {
     const n = s.v + s.c;
-    if(n >= 4 && s.c / n >= 0.25) alerts.push('⚠️ ' + escH(k) + ' : ' + s.c + ' annulation(s) sur ' + n + ' opérations (' + Math.round(100 * s.c / n) + ' %).');
-    if(s.nomotif) alerts.push('⚠️ ' + escH(k) + ' : ' + s.nomotif + ' annulation(s) sans motif.');
+    if(n >= 4 && s.c / n >= 0.25) alerts.push('<svg class="ic"><use href="#i-alert"/></svg>' + escH(k) + ' : ' + s.c + ' annulation(s) sur ' + n + ' opérations (' + Math.round(100 * s.c / n) + ' %).');
+    if(s.nomotif) alerts.push('<svg class="ic"><use href="#i-alert"/></svg>' + escH(k) + ' : ' + s.nomotif + ' annulation(s) sans motif.');
   });
-  rows.filter(a => a.type === 'annulation' && (a.total || 0) >= 20000).forEach(a => alerts.push('⚠️ Annulation de ' + fcfa(a.total) + ' par ' + escH(a.cashier) + ' (' + escH(CAISSE_LABELS[a.caisse] || a.caisse) + ', ' + camHour(a.tsMs) + ').'));
+  rows.filter(a => a.type === 'annulation' && (a.total || 0) >= 20000).forEach(a => alerts.push('<svg class="ic"><use href="#i-alert"/></svg>Annulation de ' + fcfa(a.total) + ' par ' + escH(a.cashier) + ' (' + escH(CAISSE_LABELS[a.caisse] || a.caisse) + ', ' + camHour(a.tsMs) + ').'));
   box.innerHTML =
     (alerts.length ? '<div class="ct-warn">' + alerts.join('<br>') + '</div>' : '') +
-    Object.entries(by).map(([k, s]) => '<div class="ct-row"><b>' + escH(k) + '</b> ' + (s.unver ? '<span class="ct-bad">⚠️ nom non vérifié</span>' : '✅') +
+    Object.entries(by).map(([k, s]) => '<div class="ct-row"><b>' + escH(k) + '</b> ' + (s.unver ? '<span class="ct-bad"><svg class="ic"><use href="#i-alert"/></svg>nom non vérifié</span>' : '<svg class="ic"><use href="#i-check"/></svg>') +
       '<br>' + s.v + ' validée(s) · ' + fcfa(s.vt) + '<br>' + s.c + ' annulée(s) · ' + fcfa(s.ct) + '</div>').join('') +
     '<div style="margin-top:10px;font-weight:600;">Détail</div>' +
-    rows.map(a => '<div class="ct-row">' + camHour(a.tsMs) + ' · ' + (a.type === 'annulation' ? '<span class="ct-bad">✕ Annulée</span>' : '✅ Validée') + ' · ' + escH(CAISSE_LABELS[a.caisse] || a.caisse) +
-      '<br>' + escH(a.cashier) + (a.verified ? ' ✅' : ' ⚠️') + (a.table ? ' · Table ' + escH(a.table) : '') + ' · ' + fcfa(a.total) + (a.motif ? '<br>Motif : ' + escH(a.motif) : '') + '</div>').join('');
+    rows.map(a => '<div class="ct-row">' + camHour(a.tsMs) + ' · ' + (a.type === 'annulation' ? '<span class="ct-bad"><svg class="ic"><use href="#i-x"/></svg>Annulée</span>' : '<svg class="ic"><use href="#i-check"/></svg>Validée') + ' · ' + escH(CAISSE_LABELS[a.caisse] || a.caisse) +
+      '<br>' + escH(a.cashier) + (a.verified ? ' <svg class="ic"><use href="#i-check"/></svg>' : ' <svg class="ic"><use href="#i-alert"/></svg>') + (a.table ? ' · Table ' + escH(a.table) : '') + ' · ' + fcfa(a.total) + (a.motif ? '<br>Motif : ' + escH(a.motif) : '') + '</div>').join('');
 }
 function subscribeControle(){
   if(unsubAudit) return;
@@ -1510,7 +1565,7 @@ function cqLabel(c){
 function renderCaissieres(){
   const el = document.getElementById('cq-list');
   if(!cqDocs.length){ el.innerHTML = '<div class="panel-empty">Aucune caissière enregistrée.</div>'; return; }
-  el.innerHTML = cqDocs.map(c => '<div class="ct-row"><b>' + escH(c.name) + '</b> · ' + cqLabel(c) + ' · ' + (c.actif ? '🟢 active' : '🔴 désactivée') + '<br>' +
+  el.innerHTML = cqDocs.map(c => '<div class="ct-row"><b>' + escH(c.name) + '</b> · ' + cqLabel(c) + ' · ' + (c.actif ? '<i class="dot"></i>active' : '<i class="dot off"></i>désactivée') + '<br>' +
     '<button class="ct-btn alt" type="button" data-cq="' + c.id + '" data-act="toggle">' + (c.actif ? 'Désactiver' : 'Activer') + '</button>' +
     '<button class="ct-btn alt" type="button" data-cq="' + c.id + '" data-act="del">Supprimer</button></div>').join('');
 }
