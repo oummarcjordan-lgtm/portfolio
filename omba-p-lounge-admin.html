@@ -607,6 +607,7 @@ var FRAG=[["commande(s) K-Dreams validée(s) contenaient des articles sans prix 
   document.addEventListener('visibilitychange', () => { if(!document.hidden && auth.currentUser && idleExpired()) forceLogout(); });
 
   // ---------- Œil pour afficher / masquer un mot de passe ----------
+  let eyeTapAt = 0;   // instant du dernier appui sur l'œil
   function addEye(input){
     if(!input || input.parentNode.classList.contains('pw-wrap')) return;
     const cs = getComputedStyle(input), wrap = document.createElement('span');
@@ -621,8 +622,9 @@ var FRAG=[["commande(s) K-Dreams validée(s) contenaient des articles sans prix 
       eye.setAttribute('aria-label', shown ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
       eye.innerHTML = '<svg class="ic" style="margin:0;width:20px;height:20px"><use href="#i-' + (shown ? 'eye-off' : 'eye') + '"/></svg>';
     };
-    const flip = (e) => { e.preventDefault(); input.type = input.type === 'password' ? 'text' : 'password'; draw(); input.focus(); };
-    eye.addEventListener('mousedown', (e) => e.preventDefault());
+    const flip = (e) => { e.preventDefault(); e.stopPropagation(); eyeTapAt = Date.now(); input.type = input.type === 'password' ? 'text' : 'password'; draw(); };
+    eye.addEventListener('mousedown', (e) => { e.preventDefault(); eyeTapAt = Date.now(); });
+    eye.addEventListener('touchstart', () => { eyeTapAt = Date.now(); }, {passive:true});
     eye.addEventListener('click', flip);
     eye.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' ') flip(e); });
     wrap.appendChild(eye); draw();
@@ -635,8 +637,11 @@ var FRAG=[["commande(s) K-Dreams validée(s) contenaient des articles sans prix 
     loginErr('');
     persistFor($('login-stay').checked).catch(() => {}).then(() => auth.signInWithEmailAndPassword(u + MAIL_DOM, p)).catch(e => loginErr(msg(e)));
   }
-  $('login-btn').addEventListener('click', tryLogin);
-  $('login-pass').addEventListener('keydown', (e) => { if(e.key==='Enter') tryLogin(); });
+  // La connexion ne part QUE d'un vrai appui sur « Se connecter » (ni la touche Entrée, ni l'œil, ni un clic simulé)
+  $('login-btn').addEventListener('click', (e) => {
+    if(!e.isTrusted || Date.now() - eyeTapAt < 800) return;
+    tryLogin();
+  });
   $('google-login-btn').addEventListener('click', () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e => loginErr(msg(e))));
   document.getElementById('logout-btn').addEventListener('click', () => {
     try{ localStorage.removeItem(LS_LAST); }catch(e){}
