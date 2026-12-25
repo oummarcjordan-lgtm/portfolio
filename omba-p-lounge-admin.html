@@ -194,6 +194,12 @@
   #drawer .dr-item .ic{width:18px;height:18px;margin-right:12px;opacity:.85}
   h3 .ic{opacity:.85}
   .empty-state .big .ic{width:44px;height:44px;margin:0;opacity:.55}
+  .pw-wrap{position:relative;display:block}
+  .pw-eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;cursor:pointer;color:var(--cream-dim);-webkit-tap-highlight-color:transparent;user-select:none}
+  .pw-eye:hover,.pw-eye:focus-visible{color:var(--cream)}
+  #login-screen .pw-wrap{width:100%;max-width:280px}
+  #login-screen .pw-wrap input{padding-left:46px;padding-right:46px}
+  .pw-wrap input{padding-right:46px}
 </style>
 <style>
 #caisses-panel details{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--bg-raised);}
@@ -227,7 +233,7 @@
 /* ===== Traduction FR / EN du tableau de bord (interface seulement) ===== */
 (function(){
   var KEY='omj_admin_lang';
-var EXACT={"& K-Dreams — Tableau de bord": "& K-Dreams — Dashboard", "Ajouter la caissière": "Add cashier", "Annulées seulement": "Cancelled only", "Aucune commande pour cette date.": "No orders for this date.", "Aujourd'hui": "Today", "Changer": "Change", "Changer la photo": "Change photo", "Chargement…": "Loading…", "Choisissez le tableau de bord à consulter": "Choose the dashboard to view", "Commandes annulées": "Cancelled orders", "Commandes validées": "Validated orders", "Comptes liés": "Linked accounts", "Continuer avec Google": "Continue with Google", "Espèces": "Cash", "Fermer": "Close", "Lier mon compte Gmail": "Link my Gmail account", "Menus les plus commandés": "Most ordered items", "Message affiché sur une caisse fermée (optionnel)": "Message shown on a closed register (optional)", "Meublés · Lounge · Restaurant": "Furnished rooms · Lounge · Restaurant", "Mon profil": "My profile", "Mot de passe": "Password", "OMJ — Tableau de bord": "OMJ — Dashboard", "Par lieu": "By location", "Par mode de paiement": "By payment method", "Quel établissement ?": "Which establishment?", "Rapport du :": "Report for:", "Restaurant · Rooftop · Jeux · Cigare · Boîte de nuit · Hébergement": "Restaurant · Rooftop · Games · Cigar · Nightclub · Lodging", "Se connecter": "Sign in", "Tableau de bord — Connexion": "Dashboard — Sign in", "Tables les plus commandées": "Most ordered tables", "Total commandes du jour": "Total orders of the day", "Total encaissé ce jour (FCFA)": "Total collected this day (FCFA)", "Tous les paiements": "All payments", "Tous les établissements": "All establishments", "Toutes les caisses (3 établissements)": "All registers (3 establishments)", "Validées + annulées": "Validated + cancelled", "Validées seulement": "Validated only", "Voir tous les établissements ensemble": "View all establishments together", "— activer / désactiver à distance": "— enable / disable remotely", "— code personnel pour chaque caissière": "— personal code for each cashier", "— jour et établissement sélectionnés ci-dessus": "— day and establishment selected above", "— validations et annulations du jour sélectionné": "— validations and cancellations of the selected day", "Se déconnecter": "Sign out", "Visites du menu (visiteurs)": "Menu visits (visitors)", "Caissières": "Cashiers", "Mon profil et photo": "My profile and photo", "Télécharger le rapport du jour": "Download the daily report", "Changer d'établissement": "Switch establishment", "Connexions comptes (caisse + admin)": "Account sign-ins (register + admin)", "Caisses": "Registers", "Compte Gmail lié": "Linked Gmail account", "Contrôle": "Audit", "Présence caissière (en direct)": "Cashier presence (live)", "Code personnel (6 chiffres conseillés)": "Personal code (6 digits recommended)", "Ex. : Caisse fermée, réouverture demain à 8h": "E.g.: Register closed, reopening tomorrow at 8am", "Nom d'utilisateur": "Username", "Nom et prénom de la caissière": "Cashier's full name", "Nouveau mot de passe (6 caractères min.)": "New password (6 characters min.)", "Tous les lieux": "All locations", "Tous les espaces": "All areas", "Site web": "Website", "Terminal (carte)": "Terminal (card)", "Terminal": "Terminal", "Salle de jeu": "Game room", "Espace cigare": "Cigar lounge", "Boîte de nuit": "Nightclub", "à confirmer": "to be confirmed", "Non précisé": "Not specified", "Détail": "Details", "Validée": "Validated", "Annulée": "Cancelled", "Toutes les caisses": "All registers", "K-Dreams — toutes les caisses": "K-Dreams — all registers", "K-Dreams — Toutes les caisses": "K-Dreams — All registers", "Désactivée": "Disabled", "désactivée": "disabled", "active": "active", "Fermée (hors horaires)": "Closed (outside hours)", "Activer": "Enable", "Désactiver": "Disable", "Activée": "Enabled", "Tout activer": "Enable all", "Tout désactiver": "Disable all", "Enregistrer les horaires": "Save hours", "Enregistré": "Saved", "Horaires automatiques": "Automatic hours", "Horaires automatiques (heure du Cameroun)": "Automatic hours (Cameroon time)", "Horaires de cette caisse": "Hours of this register", "Ouvre à": "Opens at", "Ferme à": "Closes at", "Développeur": "Developer", "Propriétaire": "Owner", "inconnu": "unknown", "Jamais connectée": "Never signed in", "Aucune donnée pour ce jour.": "No data for this day.", "Aucune donnée.": "No data.", "Aucune caissière enregistrée.": "No cashier registered.", "Aucune caissière enregistrée pour le moment.": "No cashier registered yet.", "Aucune connexion ce jour-là.": "No sign-ins that day.", "Aucune visite ce jour-là.": "No visits that day.", "Aucune validation ni annulation enregistrée ce jour-là.": "No validation or cancellation recorded that day.", "Supprimer": "Delete", "Marc (Développeur)": "Marc (Developer)", "Télécharger la facture PDF": "Download the PDF invoice", "Identifiants incorrects.": "Incorrect credentials.", "Trop de tentatives, réessaie plus tard.": "Too many attempts, try again later.", "Numéro invalide (format +237...).": "Invalid number (format +237...).", "Code incorrect.": "Incorrect code.", "Déconnecte-toi puis reconnecte-toi, et réessaie.": "Sign out, sign back in, and try again.", "Mot de passe trop court (6 min.).": "Password too short (6 min.).", "Ce compte est déjà utilisé ailleurs.": "This account is already used elsewhere.", "Déjà lié.": "Already linked.", "Fenêtre fermée.": "Window closed.", "Remplis les deux champs.": "Fill in both fields.", "Ce compte n'a pas accès au tableau de bord.": "This account has no access to the dashboard.", "Photo mise à jour": "Photo updated", "Gmail lié": "Gmail linked", "lié": "linked", "non lié": "not linked", "Désactiver toutes les caisses de cet établissement ?": "Disable all registers of this establishment?", "Choisis une heure d'ouverture et une heure de fermeture différentes.": "Choose different opening and closing times.", "Indique un nom et un code de 4 à 8 chiffres.": "Enter a name and a code of 4 to 8 digits.", "Ce code est déjà utilisé : choisis-en un autre.": "This code is already in use: choose another one.", "Erreur 402 — Service suspendu": "Error 402 — Service suspended", "nom non vérifié": "name not verified"};
+var EXACT={"Rester connecté sur cet appareil":"Stay signed in on this device","Afficher le mot de passe":"Show password","Masquer le mot de passe":"Hide password","Session expirée après une période d'inactivité. Reconnecte-toi.":"Session expired after a period of inactivity. Please sign in again.","& K-Dreams — Tableau de bord": "& K-Dreams — Dashboard", "Ajouter la caissière": "Add cashier", "Annulées seulement": "Cancelled only", "Aucune commande pour cette date.": "No orders for this date.", "Aujourd'hui": "Today", "Changer": "Change", "Changer la photo": "Change photo", "Chargement…": "Loading…", "Choisissez le tableau de bord à consulter": "Choose the dashboard to view", "Commandes annulées": "Cancelled orders", "Commandes validées": "Validated orders", "Comptes liés": "Linked accounts", "Continuer avec Google": "Continue with Google", "Espèces": "Cash", "Fermer": "Close", "Lier mon compte Gmail": "Link my Gmail account", "Menus les plus commandés": "Most ordered items", "Message affiché sur une caisse fermée (optionnel)": "Message shown on a closed register (optional)", "Meublés · Lounge · Restaurant": "Furnished rooms · Lounge · Restaurant", "Mon profil": "My profile", "Mot de passe": "Password", "OMJ — Tableau de bord": "OMJ — Dashboard", "Par lieu": "By location", "Par mode de paiement": "By payment method", "Quel établissement ?": "Which establishment?", "Rapport du :": "Report for:", "Restaurant · Rooftop · Jeux · Cigare · Boîte de nuit · Hébergement": "Restaurant · Rooftop · Games · Cigar · Nightclub · Lodging", "Se connecter": "Sign in", "Tableau de bord — Connexion": "Dashboard — Sign in", "Tables les plus commandées": "Most ordered tables", "Total commandes du jour": "Total orders of the day", "Total encaissé ce jour (FCFA)": "Total collected this day (FCFA)", "Tous les paiements": "All payments", "Tous les établissements": "All establishments", "Toutes les caisses (3 établissements)": "All registers (3 establishments)", "Validées + annulées": "Validated + cancelled", "Validées seulement": "Validated only", "Voir tous les établissements ensemble": "View all establishments together", "— activer / désactiver à distance": "— enable / disable remotely", "— code personnel pour chaque caissière": "— personal code for each cashier", "— jour et établissement sélectionnés ci-dessus": "— day and establishment selected above", "— validations et annulations du jour sélectionné": "— validations and cancellations of the selected day", "Se déconnecter": "Sign out", "Visites du menu (visiteurs)": "Menu visits (visitors)", "Caissières": "Cashiers", "Mon profil et photo": "My profile and photo", "Télécharger le rapport du jour": "Download the daily report", "Changer d'établissement": "Switch establishment", "Connexions comptes (caisse + admin)": "Account sign-ins (register + admin)", "Caisses": "Registers", "Compte Gmail lié": "Linked Gmail account", "Contrôle": "Audit", "Présence caissière (en direct)": "Cashier presence (live)", "Code personnel (6 chiffres conseillés)": "Personal code (6 digits recommended)", "Ex. : Caisse fermée, réouverture demain à 8h": "E.g.: Register closed, reopening tomorrow at 8am", "Nom d'utilisateur": "Username", "Nom et prénom de la caissière": "Cashier's full name", "Nouveau mot de passe (6 caractères min.)": "New password (6 characters min.)", "Tous les lieux": "All locations", "Tous les espaces": "All areas", "Site web": "Website", "Terminal (carte)": "Terminal (card)", "Terminal": "Terminal", "Salle de jeu": "Game room", "Espace cigare": "Cigar lounge", "Boîte de nuit": "Nightclub", "à confirmer": "to be confirmed", "Non précisé": "Not specified", "Détail": "Details", "Validée": "Validated", "Annulée": "Cancelled", "Toutes les caisses": "All registers", "K-Dreams — toutes les caisses": "K-Dreams — all registers", "K-Dreams — Toutes les caisses": "K-Dreams — All registers", "Désactivée": "Disabled", "désactivée": "disabled", "active": "active", "Fermée (hors horaires)": "Closed (outside hours)", "Activer": "Enable", "Désactiver": "Disable", "Activée": "Enabled", "Tout activer": "Enable all", "Tout désactiver": "Disable all", "Enregistrer les horaires": "Save hours", "Enregistré": "Saved", "Horaires automatiques": "Automatic hours", "Horaires automatiques (heure du Cameroun)": "Automatic hours (Cameroon time)", "Horaires de cette caisse": "Hours of this register", "Ouvre à": "Opens at", "Ferme à": "Closes at", "Développeur": "Developer", "Propriétaire": "Owner", "inconnu": "unknown", "Jamais connectée": "Never signed in", "Aucune donnée pour ce jour.": "No data for this day.", "Aucune donnée.": "No data.", "Aucune caissière enregistrée.": "No cashier registered.", "Aucune caissière enregistrée pour le moment.": "No cashier registered yet.", "Aucune connexion ce jour-là.": "No sign-ins that day.", "Aucune visite ce jour-là.": "No visits that day.", "Aucune validation ni annulation enregistrée ce jour-là.": "No validation or cancellation recorded that day.", "Supprimer": "Delete", "Marc (Développeur)": "Marc (Developer)", "Télécharger la facture PDF": "Download the PDF invoice", "Identifiants incorrects.": "Incorrect credentials.", "Trop de tentatives, réessaie plus tard.": "Too many attempts, try again later.", "Numéro invalide (format +237...).": "Invalid number (format +237...).", "Code incorrect.": "Incorrect code.", "Déconnecte-toi puis reconnecte-toi, et réessaie.": "Sign out, sign back in, and try again.", "Mot de passe trop court (6 min.).": "Password too short (6 min.).", "Ce compte est déjà utilisé ailleurs.": "This account is already used elsewhere.", "Déjà lié.": "Already linked.", "Fenêtre fermée.": "Window closed.", "Remplis les deux champs.": "Fill in both fields.", "Ce compte n'a pas accès au tableau de bord.": "This account has no access to the dashboard.", "Photo mise à jour": "Photo updated", "Gmail lié": "Gmail linked", "lié": "linked", "non lié": "not linked", "Désactiver toutes les caisses de cet établissement ?": "Disable all registers of this establishment?", "Choisis une heure d'ouverture et une heure de fermeture différentes.": "Choose different opening and closing times.", "Indique un nom et un code de 4 à 8 chiffres.": "Enter a name and a code of 4 to 8 digits.", "Ce code est déjà utilisé : choisis-en un autre.": "This code is already in use: choose another one.", "Erreur 402 — Service suspendu": "Error 402 — Service suspended", "nom non vérifié": "name not verified"};
 var FRAG=[["commande(s) K-Dreams validée(s) contenaient des articles sans prix : le total réel est supérieur au total affiché.", "validated K-Dreams order(s) contained items without a price: the real total is higher than the total shown."], ["Horaires pour toutes les caisses de ", "Hours for all registers of "], ["Verrou d'accès : lecture impossible", "Access lock: read failed"], ["annulation(s) sans motif.", "cancellation(s) without a reason."], ["Lecture impossible : ", "Read failed: "], ["Dernière activité : ", "Last activity: "], ["— Tableau de bord", "— Dashboard"], ["Connectée depuis ", "Signed in since "], ["Annulation de ", "Cancellation of "], ["Action refusée : ", "Action denied: "], ["Déconnectée à ", "Signed out at "], ["validée(s) · ", "validated · "], ["annulée(s) · ", "cancelled · "], ["Encaissé — ", "Paid — "], ["opérations (", "operations ("], ["En ligne — ", "Online — "], ["Horaires — ", "Hours — "], ["Désactiver ", "Disable "], ["Supprimer ", "Delete "], ["— Caisse", "— Register"], ["Table n° ", "Table no. "], ["Erreur : ", "Error: "], ["Motif : ", "Reason: "], ["cmd · ", "orders · "]];
   var lang='fr';
   try{ lang = localStorage.getItem(KEY) || ((navigator.language||'fr').toLowerCase().indexOf('en')===0 ? 'en' : 'fr'); }catch(e){}
@@ -310,6 +316,7 @@ var FRAG=[["commande(s) K-Dreams validée(s) contenaient des articles sans prix 
 <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
 <symbol id="i-card" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></symbol>
 <symbol id="i-activity" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
 </svg>
 
@@ -318,6 +325,7 @@ var FRAG=[["commande(s) K-Dreams validée(s) contenaient des articles sans prix 
   <h2 style="font-size:16px; color:var(--cream-dim); font-family:'Work Sans',sans-serif; font-weight:500;">Tableau de bord — Connexion</h2>
   <input id="login-user" type="text" autocomplete="username" autocapitalize="none" placeholder="Nom d'utilisateur" style="letter-spacing:0">
   <input id="login-pass" type="password" autocomplete="current-password" placeholder="Mot de passe" style="letter-spacing:0">
+  <label style="display:flex;align-items:center;gap:9px;font-size:13px;color:var(--cream-dim);width:100%;max-width:280px;cursor:pointer;text-align:left"><input id="login-stay" type="checkbox" style="width:18px;height:18px;max-width:none;padding:0;margin:0;flex:none;letter-spacing:0;accent-color:var(--gold)">Rester connecté sur cet appareil</label>
   <button id="login-btn" type="button">Se connecter</button>
   <button id="google-login-btn" type="button" style="background:none;border:1px solid var(--line);color:var(--cream)">Continuer avec Google</button>
   <div id="login-error"></div>
@@ -568,15 +576,70 @@ var FRAG=[["commande(s) K-Dreams validée(s) contenaient des articles sans prix 
   const msg = (e) => ERR[e.code] || ('Erreur : ' + (e.code || e.message));
   const loginErr = (m) => { $('login-error').textContent = m || ''; };
 
+  // ---------- Sécurité de session ----------
+  // Par défaut la session s'arrête à la fermeture de l'onglet et après 30 min sans activité.
+  // Avec « Rester connecté » : la session survit à la fermeture, mais s'arrête après 12 h sans activité.
+  const IDLE_NORMAL = 30 * 60 * 1000, IDLE_STAY = 12 * 60 * 60 * 1000;
+  const LS_LAST = 'omj_admin_last', LS_STAY = 'omj_admin_stay';
+  const stayOn = () => { try{ return localStorage.getItem(LS_STAY) === '1'; }catch(e){ return false; } };
+  const persistFor = (stay) => auth.setPersistence(stay ? firebase.auth.Auth.Persistence.LOCAL : firebase.auth.Auth.Persistence.SESSION);
+  const touchLast = () => { try{ localStorage.setItem(LS_LAST, String(Date.now())); }catch(e){} };
+  function idleExpired(){
+    try{ const t = Number(localStorage.getItem(LS_LAST)); return !!t && Date.now() - t > (stayOn() ? IDLE_STAY : IDLE_NORMAL); }catch(e){ return false; }
+  }
+  function forceLogout(){
+    try{ localStorage.removeItem(LS_LAST); sessionStorage.setItem('omj_idle_msg', '1'); }catch(e){}
+    auth.signOut().then(() => location.reload(), () => location.reload());
+  }
+  persistFor(stayOn()).catch(() => {});
+  try{ $('login-stay').checked = stayOn(); if(sessionStorage.getItem('omj_idle_msg')){ sessionStorage.removeItem('omj_idle_msg'); loginErr("Session expirée après une période d'inactivité. Reconnecte-toi."); } }catch(e){}
+  $('login-stay').addEventListener('change', () => {
+    const v = $('login-stay').checked;
+    try{ localStorage.setItem(LS_STAY, v ? '1' : '0'); }catch(e){}
+    persistFor(v).catch(() => {});
+  });
+  let lastTouch = 0;
+  ['click','keydown','touchstart','pointerdown','scroll'].forEach(ev => window.addEventListener(ev, () => {
+    const n = Date.now();
+    if(n - lastTouch > 15000 && auth.currentUser){ lastTouch = n; touchLast(); }
+  }, {passive:true, capture:true}));
+  setInterval(() => { if(auth.currentUser && idleExpired()) forceLogout(); }, 30000);
+  document.addEventListener('visibilitychange', () => { if(!document.hidden && auth.currentUser && idleExpired()) forceLogout(); });
+
+  // ---------- Œil pour afficher / masquer un mot de passe ----------
+  function addEye(input){
+    if(!input || input.parentNode.classList.contains('pw-wrap')) return;
+    const cs = getComputedStyle(input), wrap = document.createElement('span');
+    wrap.className = 'pw-wrap';
+    wrap.style.marginTop = cs.marginTop; wrap.style.marginBottom = cs.marginBottom;
+    input.style.marginTop = '0'; input.style.marginBottom = '0';
+    input.parentNode.insertBefore(wrap, input); wrap.appendChild(input);
+    const eye = document.createElement('span');
+    eye.className = 'pw-eye'; eye.setAttribute('role', 'button'); eye.tabIndex = 0;
+    const draw = () => {
+      const shown = input.type === 'text';
+      eye.setAttribute('aria-label', shown ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+      eye.innerHTML = '<svg class="ic" style="margin:0;width:20px;height:20px"><use href="#i-' + (shown ? 'eye-off' : 'eye') + '"/></svg>';
+    };
+    const flip = (e) => { e.preventDefault(); input.type = input.type === 'password' ? 'text' : 'password'; draw(); input.focus(); };
+    eye.addEventListener('mousedown', (e) => e.preventDefault());
+    eye.addEventListener('click', flip);
+    eye.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' ') flip(e); });
+    wrap.appendChild(eye); draw();
+  }
+  addEye($('login-pass')); addEye($('pm-newpass'));
+
   function tryLogin(){
     const u = $('login-user').value.trim().toLowerCase().replace(/\s+/g,''), p = $('login-pass').value;
     if(!u || !p) return loginErr('Remplis les deux champs.');
-    loginErr(''); auth.signInWithEmailAndPassword(u + MAIL_DOM, p).catch(e => loginErr(msg(e)));
+    loginErr('');
+    persistFor($('login-stay').checked).catch(() => {}).then(() => auth.signInWithEmailAndPassword(u + MAIL_DOM, p)).catch(e => loginErr(msg(e)));
   }
   $('login-btn').addEventListener('click', tryLogin);
   $('login-pass').addEventListener('keydown', (e) => { if(e.key==='Enter') tryLogin(); });
   $('google-login-btn').addEventListener('click', () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e => loginErr(msg(e))));
   document.getElementById('logout-btn').addEventListener('click', () => {
+    try{ localStorage.removeItem(LS_LAST); }catch(e){}
     auth.signOut().then(() => location.reload());
   });
   document.getElementById('switch-etab-btn').addEventListener('click', () => {
@@ -592,6 +655,8 @@ var FRAG=[["commande(s) K-Dreams validée(s) contenaient des articles sans prix 
   let unsubProfile = null;
   auth.onAuthStateChanged(async (user) => {
     if(!user) return;
+    if(idleExpired()){ forceLogout(); return; }
+    touchLast();
     let snap = null;
     try{ snap = await db.collection('admins').doc(user.uid).get(); }catch(e){ console.warn(e); }
     if(!snap || !snap.exists){
