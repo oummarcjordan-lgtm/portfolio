@@ -647,6 +647,16 @@
   @media (prefers-reduced-motion:reduce){.greet-ov{animation:none}}
 </style>
 <script src="verrou.js" data-site="ombap"></script>
+<style>
+.ny{position:relative;text-align:center;margin:0 auto 14px;max-width:340px;padding:0 8px}
+.ny svg{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 14px rgba(0,0,0,.8))}
+.ny-word{font-family:'Fraunces',serif;font-size:24px;color:#f6efdc;text-shadow:0 2px 12px #000}
+.ny i{position:absolute;color:#e0b030;font-style:normal;animation:nytw 1.8s ease-in-out infinite alternate}
+.ny i:nth-of-type(1){left:0;top:0}.ny i:nth-of-type(2){right:2px;top:4px;animation-delay:.6s}
+.ny i:nth-of-type(3){left:12px;bottom:-8px;animation-delay:1.1s}.ny i:nth-of-type(4){right:16px;bottom:-8px;animation-delay:.3s}
+@keyframes nytw{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1.3)}}
+@media (prefers-reduced-motion:reduce){.ny i{animation:none}}
+</style>
 </head>
 <body>
 
@@ -2131,7 +2141,7 @@ var FX=[['frites','Frites de pommes',2500,.76],['sauce-tartare','Sauce tartare',
      title:'Joyeux No\u00ebl',
      text:'Toute l\u2019\u00e9quipe d\u2019O\u2019Mba\u2019p Lounge vous souhaite un No\u00ebl rempli de joie, de chaleur et de bons moments \u00e0 table. Merci de votre confiance.',
      sub:'Joyeuses f\u00eates \u00e0 vous et \u00e0 vos proches.'},
-    {id:'an2027', from:'2027-01-01', to:'2027-01-01', mark:'\u2726 Bonne ann\u00e9e 2027 \u2726',
+    {id:'an2027', from:'2026-12-31', to:'2027-01-01', mark:'\u2726 Bonne ann\u00e9e 2027 \u2726',
      title:'Bonne ann\u00e9e 2027',
      text:'Que cette nouvelle ann\u00e9e vous apporte sant\u00e9, bonheur et r\u00e9ussite. Toute l\u2019\u00e9quipe d\u2019O\u2019Mba\u2019p Lounge vous remercie de votre fid\u00e9lit\u00e9 et vous attend pour f\u00eater \u00e7a.',
      sub:'Nous vous souhaitons une ann\u00e9e pleine de belles tablées.'}
@@ -2142,6 +2152,20 @@ var FX=[['frites','Frites de pommes',2500,.76],['sauce-tartare','Sauce tartare',
   }
   function current(){ var t=today(); for(var i=0;i<SEASONS.length;i++){ if(t>=SEASONS[i].from && t<=SEASONS[i].to) return SEASONS[i]; } return null; }
   var shown=null;
+  var G='#e0b030', C='#f6efdc';
+  var ART='<svg viewBox="0 0 320 112" role="img" aria-label="2027">'
+   +'<g font-family="Fraunces,Georgia,serif" font-weight="700" font-size="96" fill="'+G+'" text-anchor="middle"><text x="42" y="92">2</text><text x="194" y="92">2</text></g>'
+   +'<g fill="none" stroke="'+G+'"><circle cx="118" cy="59" r="35" stroke-width="5" fill="'+C+'"/><circle cx="118" cy="59" r="23" stroke-width="2"/></g>'
+   +'<g fill="'+C+'"><rect x="232" y="23" width="28" height="9" rx="4.5" fill="'+G+'"/><path d="M258 22H294Q308 23 308 32H258Z"/></g>'
+   +'<g transform="translate(276 64) rotate(32)" fill="'+C+'"><rect x="-4.5" y="-32" width="9" height="42" rx="4.5" fill="'+G+'"/><path d="M-11 8H11V18Q11 22 7 22H-7Q-11 22-11 18Z"/><path d="M-11 18h4v18q-2 4-4 0zM-2 18h4v18q-2 4-4 0zM7 18h4v18q-2 4-4 0z"/></g></svg>';
+  var DECO='<div class="ny-word">\u2726 Bonne ann\u00e9e \u2726</div>'+ART+'<i>\u2726</i><i>\u2727</i><i>\u2726</i><i>\u2727</i>';
+  function hero(on){
+    var h=document.querySelector('.hero'), m=h&&h.querySelector('.mark'), b=document.getElementById('ny-hero');
+    if(!h) return;
+    if(on && !b){ b=document.createElement('div'); b.id='ny-hero'; b.className='ny'; b.innerHTML=DECO; h.insertBefore(b,m); }
+    if(!on && b) b.remove();
+    if(m) m.style.display=on?'none':'';
+  }
   function close(){ var o=document.getElementById('greet-ov'); if(o){ o.remove(); document.body.style.overflow=''; } }
   function seen(id){ try{ return localStorage.getItem('omj_greet_'+id)==='1'; }catch(e){ return false; } }
   function mark(id){ try{ localStorage.setItem('omj_greet_'+id,'1'); }catch(e){} }
@@ -2149,6 +2173,7 @@ var FX=[['frites','Frites de pommes',2500,.76],['sauce-tartare','Sauce tartare',
     if(document.getElementById('greet-ov')) return;
     var o=document.createElement('div'); o.id='greet-ov'; o.className='greet-ov'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-label',sn.title);
     o.innerHTML='<div class="greet-box"><div class="greet-sig">O\u2019Mba\u2019p Lounge</div><div class="greet-title"></div><div class="greet-star">\u2726 \u2726 \u2726</div><p class="greet-txt"></p><p class="greet-sub"></p><button type="button" class="greet-btn">Voir le menu</button></div>';
+    if(sn.id==='an2027'){ var t=o.querySelector('.greet-title'), d=document.createElement('div'); d.className='ny'; d.innerHTML=DECO; t.parentNode.replaceChild(d,t); var s=document.createElement('div'); s.className='greet-title'; s.hidden=true; d.after(s); }
     o.querySelector('.greet-title').textContent=sn.title; o.querySelector('.greet-txt').textContent=sn.text; o.querySelector('.greet-sub').textContent=sn.sub;
     function done(){ mark(sn.id); close(); }
     o.querySelector('.greet-btn').addEventListener('click',done);
@@ -2160,6 +2185,7 @@ var FX=[['frites','Frites de pommes',2500,.76],['sauce-tartare','Sauce tartare',
     var sn=current(), id=sn?sn.id:null;
     if(id===shown) return;
     shown=id;
+    hero(id==='an2027');
     var m=document.querySelector('.hero .mark');
     if(sn){
       if(m) m.textContent=sn.mark;
